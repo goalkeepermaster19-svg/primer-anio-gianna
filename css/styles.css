@@ -658,6 +658,9 @@ button {
   pointer-events: none;
 }
 
+
+/* CONTROL DE MÚSICA - MARCA DE AGUA */
+
 .music-control {
   position: fixed;
   z-index: 20;
@@ -668,33 +671,36 @@ button {
   align-items: center;
   gap: 7px;
 
-  padding: 6px 12px;
+  padding: 5px 8px;
   border-radius: 30px;
 
-  background: #fff8edee;
-  color: #a56e7d;
+  background: transparent;
+  color: rgba(255, 248, 233, 0.55);
 
   font-size: 10px;
   font-weight: 800;
 
-  box-shadow: 0 5px 15px #76503c22;
+  box-shadow: none;
+  opacity: 0.55;
 }
 
 .music-control button {
   width: 31px;
   height: 31px;
 
-  border: 0;
+  border: 1px solid rgba(255, 248, 233, 0.35);
   border-radius: 50%;
 
-  background: #d990a4;
-  color: white;
+  background: rgba(255, 248, 233, 0.10);
+  color: rgba(255, 248, 233, 0.65);
 
   font-size: 18px;
+  cursor: pointer;
 }
 
 .music-control label {
   cursor: pointer;
+  color: rgba(255, 248, 233, 0.55);
 }
 
 .leaf-decoration {
@@ -4363,42 +4369,112 @@ button {
   }
 }
 
-/* CRÉDITOS ÀUREA INVITACIONES */
-.aurea-credit {
+/* CINTA PUBLICITARIA ÀUREA */
+/* CINTA PUBLICITARIA ÀUREA */
+.aurea-led {
+    position: relative;
+    width: 100%;
+    margin-top: 5px;
+    height: 20px;
+    box-sizing: border-box;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(180deg, #e5c98f, #c9a66a);
+    border-top: 1px solid #f5e2b8;
+    border-bottom: 1px solid #94703d;
+    box-shadow: 0 -2px 8px rgba(16,41,31,.15);
+}
+
+.aurea-led-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    flex-shrink: 0;
+    animation: aureaLedScroll 18s linear infinite;
+    will-change: transform;
+}
+
+.aurea-led-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: 25px;
+    padding-right: 25px;
+    white-space: nowrap;
+    height: 20px;
+    line-height: 20px;
+    color: #183b2d;
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.aurea-led-content a {
+    color: #183b2d;
+    text-decoration: none;
+    font-weight: 800;
+}
+
+.led-separator {
+    color: #72533b;
+    font-size: 12px;
+}
+
+@keyframes aureaLedScroll {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .aurea-led-track {
+        animation: none;
+    }
+}
+
+/* =========================================
+   MENÚ SAFARI + CINTA ÀUREA UNIFICADOS
+========================================= */
+
+
+/* El menú deja de posicionarse independientemente */
+.safari-menu-stack .safari-floating-menu {
   position: relative;
-  z-index: 2;
+  left: auto;
+  bottom: auto;
+  transform: none;
   width: 100%;
-  padding: 22px 15px 30px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3px;
-  text-align: center;
-  background: #10291f;
-  border-top: 1px solid rgba(214, 181, 121, 0.45);
-  font-family: 'Baloo 2', sans-serif;
+  max-width: none;
+  box-sizing: border-box;
 }
 
-.aurea-credit span {
-  color: #fff8e9;
-  font-size: 12px;
-  letter-spacing: 1px;
+/* La cinta queda justo debajo de los botones */
+.safari-menu-stack .aurea-led {
+  position: relative;
+  width: 100%;
+  margin-top: 0;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 5px;
+  overflow: hidden;
+  box-sizing: border-box;
 }
 
-.aurea-credit strong {
-  color: #d6b579;
-  font-family: 'Playfair Display', serif;
-  font-size: 19px;
-  font-weight: 700;
+@media (max-width: 480px) {
+  .safari-menu-stack {
+    width: calc(100% - 20px);
+    max-width: none;
+  }
 }
 
-.aurea-credit a {
-  color: #fff8e9;
-  font-size: 13px;
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.aurea-credit a:hover {
-  color: #d6b579;
+@media (prefers-reduced-motion: reduce) {
+  .safari-menu-stack .aurea-led-track {
+    animation: none;
+  }
 }

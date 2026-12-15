@@ -1243,3 +1243,39 @@ floatingPassportBtn?.addEventListener("click", () => {
   setupMainPhoto();
   setupMusic();
 });
+
+/* CINTA ÀUREA: SOLO AL LLEGAR AL FINAL */
+(function () {
+    function iniciarCintaAurea() {
+        const cinta = document.querySelector(".aurea-led");
+
+        if (!cinta) return;
+
+        function controlarCinta() {
+            const desplazamiento = window.scrollY;
+            const alturaDocumento = document.documentElement.scrollHeight;
+            const alturaPantalla = window.innerHeight;
+
+            const yaSalioDelInicio = desplazamiento > 50;
+
+            const llegoAlFinal =
+                desplazamiento + alturaPantalla >= alturaDocumento - 20;
+
+            cinta.classList.toggle(
+                "visible",
+                yaSalioDelInicio && llegoAlFinal
+            );
+        }
+
+        window.addEventListener("scroll", controlarCinta);
+        window.addEventListener("resize", controlarCinta);
+
+        controlarCinta();
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", iniciarCintaAurea);
+    } else {
+        iniciarCintaAurea();
+    }
+})();
