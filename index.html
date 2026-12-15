@@ -1,0 +1,572 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#183b2d">
+  <meta name="description" content="¡Estás invitado a una aventura safari muy especial!">
+  <title>Mi Fiesta Safari</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <script defer src="js/main.js"></script>
+
+  <!-- CONTROL FLOTANTE DE MÚSICA: ESTILO SAFARI -->
+  <style>
+    .music-control {
+      position: fixed !important;
+      right: 18px !important;
+      bottom: 105px !important;
+      z-index: 10000 !important;
+
+      display: flex !important;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+
+      padding: 8px 10px;
+      border: 1px solid #d6b579;
+      border-radius: 22px;
+
+      background: rgba(16, 41, 31, 0.96);
+      box-shadow: 0 5px 18px rgba(16, 41, 31, 0.3);
+      backdrop-filter: blur(8px);
+
+      color: #fff8e9;
+    }
+
+    .music-control #musicBtn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      width: 43px;
+      height: 43px;
+
+      border: 1px solid #d6b579;
+      border-radius: 50%;
+
+      background: linear-gradient(145deg, #54734d, #294e39);
+      color: #fff8e9;
+
+      font-size: 25px;
+      cursor: pointer;
+
+      animation: safariMusicFloat 3s ease-in-out infinite;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .music-control label {
+      color: #fff8e9;
+      font-family: 'Baloo 2', sans-serif;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+
+    .music-control input {
+      display: none;
+    }
+
+    @keyframes safariMusicFloat {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-4px);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .music-control {
+        right: 12px !important;
+        bottom: 100px !important;
+        padding: 7px 8px;
+      }
+
+      .music-control #musicBtn {
+        width: 39px;
+        height: 39px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .music-control #musicBtn {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<main>
+
+<!-- BIENVENIDA: INICIO DE LA EXPEDICIÓN -->
+<section class="intro" id="intro">
+
+  <div class="intro-sky"></div>
+  <div class="intro-sun"></div>
+
+  <div class="jungle-corner jungle-left">🌿</div>
+  <div class="jungle-corner jungle-right">🌴</div>
+  <div class="intro-vine vine-left">❧</div>
+  <div class="intro-vine vine-right">❧</div>
+
+  <div class="paw-trail paw-trail-left" aria-hidden="true">
+    <span>🐾</span><span>🐾</span><span>🐾</span>
+  </div>
+
+  <div class="paw-trail paw-trail-right" aria-hidden="true">
+    <span>🐾</span><span>🐾</span><span>🐾</span>
+  </div>
+
+  <div class="intro-card">
+
+    <div class="expedition-stamp">
+      <span class="stamp-icon">🧭</span>
+      <span>PEQUEÑOS EXPLORADORES</span>
+      <span class="stamp-line"></span>
+      <small>GIANNA TE INVITA A ESTA GRAN AVENTURA</small>
+    </div>
+
+    <span class="eyebrow">ATENCIÓN, EXPLORADORES</span>
+
+    <img
+      class="intro-lion"
+      src="assets/lion.png"
+      alt="Leoncito safari"
+    >
+
+    <div class="intro-title-decoration">
+      <span>🌿</span>
+      <span>✦</span>
+      <span>🌿</span>
+    </div>
+
+    <h1>¡Primer Añito de<br><em>Gianna!</em></h1>
+
+    <p class="intro-description">
+      Una aventura extraordinaria está por comenzar.
+      <br>
+      ¿Estás listo para descubrirla?
+    </p>
+
+    <div class="explorer-note">
+      <span>✦</span>
+      <span>PREPARA TU ESPÍRITU AVENTURERO</span>
+      <span>✦</span>
+    </div>
+
+    <button id="startBtn" class="primary-btn" type="button">
+      <span class="btn-leaf">🌿</span>
+      ¡COMENZAR LA AVENTURA!
+      <span class="btn-arrow">➜</span>
+    </button>
+
+    <span class="hint">
+      <span class="hint-paw">🐾</span>
+      TOCA PARA ENTRAR A LA EXPEDICIÓN
+    </span>
+
+  </div>
+
+  <div class="intro-bottom-vegetation" aria-hidden="true">
+    🌿　🍃　🌱　🌿　🍃　🌿
+  </div>
+
+  <div class="intro-floating intro-floating-one">🍃</div>
+  <div class="intro-floating intro-floating-two">🌿</div>
+  <div class="intro-floating intro-floating-three">✿</div>
+
+</section>
+
+
+<!-- ESCENA SAFARI -->
+<section class="story hidden" id="story">
+
+  <div class="sky"></div>
+  <div class="sun"></div>
+  <div class="cloud cloud1"></div>
+  <div class="cloud cloud2"></div>
+
+  <!-- IDENTIDAD DE LA EXPEDICIÓN -->
+  <div class="expedition-topline">
+    <span>🧭</span>
+    <span>EXPEDICIÓN SAFARI</span>
+    <span>✦</span>
+    <span class="expedition-number">N.º 001</span>
+  </div>
+
+  <!-- VEGETACIÓN -->
+  <div class="scene-vines scene-vines-left" aria-hidden="true">🌿</div>
+  <div class="scene-vines scene-vines-right" aria-hidden="true">🌴</div>
+
+  <!-- LUCIÉRNAGAS -->
+  <div class="firefly firefly-one"></div>
+  <div class="firefly firefly-two"></div>
+  <div class="firefly firefly-three"></div>
+
+  <!-- CAMPAMENTO -->
+  <div class="camp-sign" id="campSign">
+    <span class="camp-sign-icon">🪵</span>
+    <div>
+      <small>BIENVENIDOS AL</small>
+      <strong>CAMPAMENTO SAFARI</strong>
+    </div>
+    <span class="camp-sign-leaf">🌿</span>
+  </div>
+
+  <!-- HUELLAS -->
+  <div class="ground-trail" aria-hidden="true">
+    <span>🐾</span>
+    <span>🐾</span>
+    <span>🐾</span>
+    <span>🐾</span>
+  </div>
+
+  <div class="background-trees">
+    <span>🌳</span><span>🌴</span><span>🌳</span>
+    <span>🌴</span><span>🌳</span><span>🌴</span>
+  </div>
+
+  <!-- TÍTULO -->
+  <div class="title-banner">
+    <span>✿</span>
+    ¡Te invito a mi
+    <strong>Fiesta Safari</strong>
+    <span>✿</span>
+  </div>
+
+  <div class="forest-message">
+    <span>¡Una aventura comienza!</span>
+    <h2>Mis amigos vienen<br>a celebrar conmigo</h2>
+  </div>
+
+  <!-- CAMINO SAFARI -->
+  <div class="safari-route" aria-hidden="true">
+
+    <div class="route-dirt"></div>
+
+    <div class="route-edge route-edge-left"></div>
+    <div class="route-edge route-edge-right"></div>
+
+    <div class="route-grass route-grass-left">
+      <span>🌿</span>
+      <span>🌾</span>
+      <span>🌱</span>
+    </div>
+
+    <div class="route-grass route-grass-right">
+      <span>🌱</span>
+      <span>🌾</span>
+      <span>🌿</span>
+    </div>
+
+    <div class="route-footprints">
+      <span>🐾</span>
+      <span>🐾</span>
+      <span>🐾</span>
+    </div>
+
+  </div>
+
+  <!-- ANIMALES ORIGINALES -->
+  <div class="animal-stage" id="animalStage">
+    <img
+      src="assets/animales-safari.png"
+      alt="Animales de safari"
+      class="animals-image"
+    >
+  </div>
+
+  <!-- CAMINO DE LLEGADA DEL JEEP -->
+  <div class="safari-route" aria-hidden="true">
+
+    <div class="route-dirt"></div>
+
+    <div class="route-edge route-edge-left"></div>
+    <div class="route-edge route-edge-right"></div>
+
+    <div class="route-grass route-grass-left">
+      <span>🌿</span>
+      <span>🌱</span>
+      <span>🍃</span>
+    </div>
+
+    <div class="route-grass route-grass-right">
+      <span>🌱</span>
+      <span>🌿</span>
+      <span>🍃</span>
+    </div>
+
+    <div class="route-footprints">
+      <span>🐾</span>
+      <span>🐾</span>
+      <span>🐾</span>
+    </div>
+
+  </div>
+
+  <!-- JEEP ORIGINAL: NO MODIFICAR -->
+  <div class="jeep-wrap" id="jeepWrap">
+    <img src="assets/jeep.png" alt="Jeep safari">
+  </div>
+
+
+  <!-- INVITACIÓN PRINCIPAL -->
+  <section class="details-card" id="detailsCard">
+
+    <span class="card-eyebrow">✿ UNA CELEBRACIÓN MUY ESPECIAL ✿</span>
+
+    <h2>¡Mi primer añito!</h2>
+    <h3 id="babyName">NOMBRE DE LA BEBÉ</h3>
+
+    <p class="message">
+      Quiero compartir contigo un día
+      lleno de alegría, juegos y mucho amor.
+    </p>
+
+    <!-- FOTOGRAFÍA DE LA BEBÉ -->
+    <div class="photo-frame">
+      <div id="photoPlaceholder">
+        <span>♡</span>
+        <strong>Aquí irá mi fotografía</strong>
+        <small>Agrega la foto de la cumpleañera</small>
+      </div>
+
+     <img
+  id="babyPhoto"
+  src="assets/foto-bebe.jpg"
+  alt="Fotografía de la bebé"
+>
+    </div>
+
+    <input id="photoInput" type="file" accept="image/*">
+
+    <!-- DATOS DEL EVENTO -->
+    <div class="event-details">
+
+      <div>
+        <span>FECHA</span>
+        <strong id="eventDate">POR DEFINIR</strong>
+      </div>
+
+      <div>
+        <span>HORA</span>
+        <strong id="eventTime">POR DEFINIR</strong>
+      </div>
+
+      <div class="place">
+        <span>LUGAR</span>
+        <strong id="eventPlace">POR DEFINIR</strong>
+      </div>
+
+    </div>
+
+    <!-- CUENTA REGRESIVA -->
+    <section class="extra-section countdown-section" id="countdownSection">
+
+      <span class="section-eyebrow">✧ LA AVENTURA SE ACERCA ✧</span>
+      <h3>¡Nos vemos en!</h3>
+
+      <div class="countdown-grid">
+
+        <div class="countdown-unit">
+          <strong id="countDays">00</strong>
+          <span>DÍAS</span>
+        </div>
+
+        <div class="countdown-unit">
+          <strong id="countHours">00</strong>
+          <span>HORAS</span>
+        </div>
+
+        <div class="countdown-unit">
+          <strong id="countMinutes">00</strong>
+          <span>MIN</span>
+        </div>
+
+        <div class="countdown-unit">
+          <strong id="countSeconds">00</strong>
+          <span>SEG</span>
+        </div>
+
+      </div>
+
+      <p id="countdownMessage">¡Prepara tu espíritu explorador!</p>
+
+    </section>
+
+   
+<section class="safari-letter" id="safariLetter">
+  <div class="letter-decoration">✦ 🐾 ✦</div>
+
+  <p class="letter-eyebrow">UNA CARTITA DESDE MI SELVA</p>
+
+  <h2>Una aventura llena de amor</h2>
+
+  <div class="letter-divider">❧</div>
+
+  <div class="letter-content">
+    <p><strong>Querida familia y amigos:</strong></p>
+
+    <p>
+      Aunque todavía soy pequeñita, mi corazón está
+      lleno de grandes aventuras.
+    </p>
+
+    <p>
+      Como los pequeños leones que descubren el mundo
+      junto a su manada, cada día aprendo algo nuevo
+      rodeada de mucho amor.
+    </p>
+
+    <p>
+      Hoy estoy por cumplir mi primer añito y quiero
+      celebrar esta aventura con las personas que hacen
+      que mi mundo sea un lugar maravilloso.
+    </p>
+
+    <p>
+      Dicen que los leones son valientes, pero yo sé
+      que mi mayor fortaleza es tenerlos a ustedes
+      cerquita de mí.
+    </p>
+
+    <p class="letter-highlight">
+      ¿Me acompañan a celebrar mi primer rugidito?
+    </p>
+
+    <p>
+      ¡Los espero para vivir juntos una aventura inolvidable!
+    </p>
+
+    <div class="letter-signature">
+      Con mucho amor,
+      <strong>Gianna</strong>
+      <span>♡</span>
+    </div>
+  </div>
+
+  <div class="letter-decoration letter-bottom">✦ 🦁 ✦</div>
+</section>
+
+
+    <!-- RECOMENDACIONES -->
+    <section class="extra-section information-section">
+
+      <div class="section-icon">🎒</div>
+      <span class="section-eyebrow">CONSEJOS DEL EXPLORADOR</span>
+      <h3>No olvides llevar</h3>
+
+      <ul class="recommendations-list">
+        <li><span>✦</span> Ropa cómoda para jugar.</li>
+        <li><span>✦</span> Tu gorra de explorador.</li>
+        <li><span>✦</span> Muchas ganas de divertirte.</li>
+      </ul>
+
+    </section>
+
+    <!-- ELEMENTOS DE COMPATIBILIDAD PARA EL MAPA -->
+    <div hidden aria-hidden="true">
+      <p id="locationAddress">Dirección del evento</p>
+
+      <a
+        id="mapsBtn"
+        class="secondary-action"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        CÓMO LLEGAR
+      </a>
+    </div>
+
+    <!-- CONFIRMACIÓN Y CALENDARIO -->
+    <section class="extra-section actions-section">
+
+      <span class="section-eyebrow">¡NO TE QUEDES FUERA!</span>
+      <h3>¿Nos acompañas?</h3>
+
+      <a
+        class="rsvp"
+        id="rsvpBtn"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        CONFIRMAR ASISTENCIA POR WHATSAPP
+      </a>
+
+      <button
+        class="calendar-btn"
+        id="calendarBtn"
+        type="button"
+      >
+        <span>📅</span> AGREGAR A MI CALENDARIO
+      </button>
+
+      <p id="calendarMessage" class="calendar-message"></p>
+
+    </section>
+
+  </section>
+
+
+  <div class="bottom-leaves">🌿　🌸　🍃　🌺　🌿</div>
+
+
+  <!-- MENÚ FLOTANTE DE LA EXPEDICIÓN -->
+  <nav class="safari-floating-menu" aria-label="Actividades safari">
+
+    <button type="button" id="floatingGalleryBtn">
+      <span class="menu-icon">📸</span>
+      <span>FOTOGRAFÍAS</span>
+    </button>
+
+    <button type="button" id="floatingMapBtn">
+      <span class="menu-icon">🧭</span>
+      <span>MAPA</span>
+    </button>
+
+    <button type="button" id="floatingPassportBtn">
+      <span class="menu-icon">📖</span>
+      <span>PASAPORTE</span>
+    </button>
+
+  </nav>
+
+
+  <!-- MÚSICA FLOTANTE -->
+  <div class="music-control">
+
+    <button id="musicBtn" type="button" aria-label="Reproducir o pausar música">
+      ♫
+    </button>
+
+    <label for="musicInput">MÚSICA</label>
+
+    <input type="file" id="musicInput" accept="audio/*">
+
+  </div>
+
+<audio
+  id="music"
+  src="assets/musica-safari.mp3"
+  loop
+  preload="auto">
+</audio>
+
+</section>
+
+</main>
+</body>
+</html>

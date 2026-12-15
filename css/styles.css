@@ -1,0 +1,4365 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+
+/* =========================================
+   VARIABLES GENERALES
+========================================= */
+
+:root {
+  --pink: #e9a9ba;
+  --pink-dark: #bd778e;
+  --pink-light: #f9e8eb;
+  --cream: #fff8ed;
+  --brown: #79533f;
+  --green: #879b75;
+  --green-dark: #526d55;
+  --paper: #fffaf0;
+  --paper-dark: #f2ead9;
+  --olive-border: #879b75;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Baloo 2', sans-serif;
+  background: #f8e5e9;
+  color: var(--brown);
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* =========================================
+   BIENVENIDA
+========================================= */
+
+.intro {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 25px 15px;
+
+  background:
+    radial-gradient(circle at 50% 30%, #fffdf5, transparent 60%),
+    linear-gradient(145deg, #fcecf0, #efd1d8);
+}
+
+.intro-card {
+  position: relative;
+  z-index: 2;
+  width: min(90%, 430px);
+  padding: 38px 24px;
+  text-align: center;
+  border: 2px solid #e8c6c5;
+  border-radius: 40% 40% 25px 25px;
+  background: #fffaf1ed;
+  box-shadow: 0 25px 65px #9d657025;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #b47d7d;
+  font-weight: 800;
+}
+
+.intro-lion {
+  width: 155px;
+  height: 155px;
+  object-fit: contain;
+  display: block;
+  margin: 24px auto 12px;
+  filter: drop-shadow(0 12px 8px #80543833);
+  animation: lionHello 3s ease-in-out infinite;
+}
+
+.intro h1 {
+  font: 700 clamp(48px, 12vw, 76px) 'Playfair Display', serif;
+  color: #98634f;
+  line-height: .98;
+}
+
+.intro h1 em {
+  color: #ce8398;
+  font-style: normal;
+}
+
+.intro p {
+  margin: 20px 0;
+  line-height: 1.5;
+  color: #99786d;
+}
+
+.primary-btn {
+  padding: 15px 24px;
+  border: 0;
+  border-radius: 40px;
+  color: white;
+  background: linear-gradient(135deg, #edb5c3, #c87e96);
+  box-shadow: 0 8px 22px #bd718a55;
+  font-weight: 800;
+  letter-spacing: 1px;
+  transition: .3s;
+}
+
+.primary-btn:hover {
+  transform: translateY(-4px);
+}
+
+.primary-btn span {
+  margin-left: 8px;
+}
+
+.hint {
+  display: block;
+  margin-top: 23px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #bd8b8b;
+}
+
+.garland {
+  position: absolute;
+  top: 15px;
+  width: 100%;
+  text-align: center;
+  font-size: 24px;
+}
+
+.intro-leaf {
+  position: absolute;
+  font-size: 50px;
+  animation: floating 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.leaf1 {
+  left: 7%;
+  bottom: 15%;
+}
+
+.leaf2 {
+  right: 7%;
+  top: 20%;
+  animation-delay: 1s;
+}
+
+/* =========================================
+   ESCENARIO SAFARI
+========================================= */
+
+.story {
+  min-height: 100vh;
+  min-height: 100svh;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 15px 14px 90px;
+
+  background-image:
+    linear-gradient(
+      to bottom,
+      rgba(255, 248, 237, 0.03),
+      rgba(75, 58, 39, 0.10)
+    ),
+    url("../assets/fondo-bosque.png");
+
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: scroll;
+}
+
+.story .sky {
+  display: none;
+}
+
+.story .background-trees {
+  display: flex;
+}
+
+.sky {
+  position: absolute;
+  inset: 0 0 45%;
+  background: linear-gradient(#f7dce4, #fff0d8);
+}
+
+.sun {
+  position: absolute;
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  background: #fff1c8;
+  top: 12%;
+  left: calc(50% - 72px);
+  box-shadow: 0 0 70px #ffe4a5;
+}
+
+.cloud {
+  position: absolute;
+  width: 110px;
+  height: 30px;
+  background: #fffaf2;
+  border-radius: 30px;
+  top: 17%;
+  opacity: .8;
+  animation: clouds 25s linear infinite;
+}
+
+.cloud1 {
+  left: -130px;
+}
+
+.cloud2 {
+  top: 27%;
+  left: -220px;
+  animation-delay: -12s;
+  transform: scale(.7);
+}
+
+.background-trees {
+  position: absolute;
+  top: 25%;
+  width: 115%;
+  left: -7%;
+  display: flex;
+  justify-content: space-around;
+  font-size: clamp(40px, 9vw, 85px);
+  z-index: 1;
+}
+
+.background-trees span {
+  animation: treeSway 4s ease-in-out infinite;
+  transform-origin: bottom;
+}
+
+.background-trees span:nth-child(even) {
+  animation-delay: 1s;
+}
+
+/* =========================================
+   CARTEL PRINCIPAL
+   CONSERVA LA MADERA
+========================================= */
+
+.title-banner {
+  position: relative;
+  z-index: 5;
+  width: min(94%, 540px);
+  margin: 8px auto 0;
+  padding: 19px 16px;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,.12),
+      transparent 35%,
+      rgba(45,25,12,.20)
+    ),
+    repeating-linear-gradient(
+      3deg,
+      #a9784d 0px,
+      #a9784d 9px,
+      #93633f 10px,
+      #b98759 18px,
+      #855637 20px
+    );
+
+  border: 5px solid #70472e;
+  border-radius: 12px;
+
+  box-shadow:
+    inset 0 0 0 2px #c79a6c,
+    inset 0 0 18px rgba(48,25,12,.45),
+    0 12px 20px rgba(45,29,16,.30);
+
+  color: #fff1d7;
+  text-shadow: 0 2px 3px #4d2d1b;
+  text-align: center;
+  font-size: clamp(17px, 4.5vw, 25px);
+
+  transform: rotate(-.5deg);
+}
+
+.title-banner strong {
+  display: block;
+  font: 700 1.4em 'Playfair Display', serif;
+  color: #fff0d2;
+  text-shadow: 0 3px 4px #4c2b19;
+}
+
+.title-banner span {
+  color: #f1d3a4;
+}
+
+/* =========================================
+   MENSAJE DEL BOSQUE
+========================================= */
+
+.forest-message {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  margin: 23px auto 0;
+  text-align: center;
+  color: #8c6556;
+}
+
+.forest-message span {
+  display: block;
+  font: italic 18px 'Playfair Display', serif;
+  color: #bd7c90;
+  margin-bottom: 7px;
+}
+
+.forest-message h2 {
+  font: 700 clamp(22px, 5vw, 30px) 'Playfair Display', serif;
+  line-height: 1.15;
+  margin: 0 auto;
+  max-width: 390px;
+}
+
+/* =========================================
+   ESCENA DE ANIMALES
+========================================= */
+
+.animal-stage {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 570px;
+  min-height: 0;
+  margin: 10px auto 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  animation: animalsAppear 1.5s ease-out both;
+}
+
+.animals-image {
+  display: block;
+  width: 100%;
+  max-width: 570px;
+  height: auto;
+  object-fit: contain;
+
+  filter: drop-shadow(0 10px 8px rgba(55, 38, 23, .20));
+
+  transform-origin: center bottom;
+}
+
+/* =========================================
+   JEEP SAFARI
+========================================= */
+
+.jeep-wrap {
+  position: relative;
+  z-index: 6;
+
+  width: min(94%, 430px);
+  height: 220px;
+
+  margin: -105px auto 0;
+
+  transform: translateX(-120vw);
+  opacity: 0;
+}
+
+.jeep-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center top;
+
+  filter: drop-shadow(0 12px 10px #76553b44);
+}
+
+/* =========================================
+   TARJETA DE INVITACIÓN
+   NUEVO DISEÑO: PAPEL CREMA
+========================================= */
+
+.details-card {
+  position: relative;
+  z-index: 8;
+
+  width: min(95%, 460px);
+  margin: 8px auto 35px;
+  padding: 32px 22px;
+
+  text-align: center;
+
+  background:
+    radial-gradient(
+      circle at 10% 5%,
+      rgba(255,255,255,.95),
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 95% 95%,
+      rgba(233,169,186,.10),
+      transparent 40%
+    ),
+    linear-gradient(
+      145deg,
+      #fffdf7,
+      #fffaf0 55%,
+      #f4eddf
+    );
+
+  border: 3px solid #879b75;
+  outline: 1px solid #d6bd91;
+  outline-offset: -10px;
+  border-radius: 18px;
+
+  box-shadow:
+    0 12px 30px rgba(49,58,38,.20),
+    inset 0 0 25px rgba(255,255,255,.75);
+
+  color: #79533f;
+  opacity: 0;
+}
+
+/* DETALLE DECORATIVO SUPERIOR */
+
+.details-card::before {
+  content: "❧";
+  display: block;
+  color: #bd778e;
+  font-size: 27px;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+/* DETALLE DECORATIVO INFERIOR */
+
+.details-card::after {
+  content: "✿";
+  display: block;
+  color: #bd778e;
+  font-size: 18px;
+  margin-top: 15px;
+}
+
+/* TEXTOS DE LA TARJETA */
+
+.card-eyebrow {
+  font-size: 9px;
+  color: #71835e;
+  letter-spacing: 2px;
+  font-weight: 800;
+  text-shadow: none;
+}
+
+.details-card h2 {
+  margin-top: 13px;
+  font: 700 clamp(30px, 8vw, 43px) 'Playfair Display', serif;
+  color: #79533f;
+  text-shadow: none;
+}
+
+.details-card h3 {
+  margin-top: 5px;
+  font: 700 24px 'Playfair Display', serif;
+  color: #bd778e;
+  text-shadow: none;
+}
+
+.message {
+  margin: 14px 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #806c58;
+  text-shadow: none;
+}
+
+/* =========================================
+   FOTO
+========================================= */
+
+.photo-frame {
+  width: 175px;
+  height: 175px;
+  padding: 7px;
+  margin: 18px auto 12px;
+
+  border: 3px solid #d2b98e;
+  border-radius: 50%;
+
+  background: #fffdf7;
+  box-shadow: 0 8px 20px rgba(135,155,117,.20);
+  overflow: hidden;
+}
+
+#photoPlaceholder {
+  height: 100%;
+  border-radius: 50%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 12px;
+
+  background: #f8e5e9;
+  color: #bd7c91;
+}
+
+#photoPlaceholder span {
+  font-size: 35px;
+}
+
+#photoPlaceholder strong {
+  font-size: 12px;
+}
+
+#photoPlaceholder small {
+  font-size: 9px;
+}
+
+#babyPhoto {
+  display: none;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+#photoInput,
+#musicInput {
+  display: none;
+}
+
+.photo-button {
+  display: inline-block;
+  padding: 8px 17px;
+
+  border: 1px solid #c9b894;
+  border-radius: 30px;
+
+  background: #f5efe2;
+  color: #71835e;
+  font-size: 10px;
+  font-weight: 800;
+
+  cursor: pointer;
+  transition: .25s;
+}
+
+.photo-button:hover {
+  background: #e9efdf;
+}
+
+/* =========================================
+   DATOS DEL EVENTO
+========================================= */
+
+.event-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+
+  margin-top: 20px;
+  padding: 18px 0;
+
+  border-top: 1px solid #c9b894;
+  border-bottom: 1px solid #c9b894;
+}
+
+.event-details div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.event-details span {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #879b75;
+}
+
+.event-details strong {
+  font-size: 13px;
+  color: #79533f;
+}
+
+.event-details .place {
+  grid-column: 1 / -1;
+}
+
+.closing {
+  margin: 20px 0 12px;
+  color: #bd778e;
+  font: italic 16px 'Playfair Display', serif;
+  text-shadow: none;
+}
+
+/* BOTÓN DE CONFIRMACIÓN */
+
+.rsvp {
+  display: inline-block;
+  padding: 12px 20px;
+
+  border-radius: 30px;
+
+  background: linear-gradient(135deg, #60784f, #3e5c3d);
+  box-shadow: 0 5px 12px rgba(36,48,28,.25);
+
+  color: white;
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 800;
+
+  transition: transform .25s ease;
+}
+
+.rsvp:hover {
+  transform: translateY(-3px);
+}
+
+/* =========================================
+   MÚSICA Y DECORACIÓN
+========================================= */
+
+.bottom-leaves {
+  position: absolute;
+  z-index: 7;
+  bottom: 0;
+  width: 100%;
+  text-align: center;
+  font-size: clamp(24px, 7vw, 40px);
+  pointer-events: none;
+}
+
+.music-control {
+  position: fixed;
+  z-index: 20;
+  right: 12px;
+  bottom: 14px;
+
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  padding: 6px 12px;
+  border-radius: 30px;
+
+  background: #fff8edee;
+  color: #a56e7d;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  box-shadow: 0 5px 15px #76503c22;
+}
+
+.music-control button {
+  width: 31px;
+  height: 31px;
+
+  border: 0;
+  border-radius: 50%;
+
+  background: #d990a4;
+  color: white;
+
+  font-size: 18px;
+}
+
+.music-control label {
+  cursor: pointer;
+}
+
+.leaf-decoration {
+  position: absolute;
+  z-index: 3;
+  color: #718d65;
+  font-size: 30px;
+  animation: leafDance 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* TEXTURA SUAVE */
+
+.story::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+
+  pointer-events: none;
+  opacity: .12;
+
+  background-image:
+    radial-gradient(#fff 1px, transparent 1.5px),
+    radial-gradient(#a77c65 1px, transparent 1.5px);
+
+  background-size: 17px 19px, 29px 31px;
+  background-position: 0 0, 8px 12px;
+}
+
+/* =========================================
+   ANIMACIONES
+========================================= */
+
+@keyframes lionHello {
+  0%, 100% {
+    transform: rotate(-3deg) translateY(0);
+  }
+
+  50% {
+    transform: rotate(3deg) translateY(-10px);
+  }
+}
+
+@keyframes floating {
+  0%, 100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+
+  50% {
+    transform: translateY(-17px) rotate(7deg);
+  }
+}
+
+@keyframes treeSway {
+  0%, 100% {
+    transform: rotate(-3deg);
+  }
+
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes clouds {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(130vw);
+  }
+}
+
+@keyframes leafDance {
+  0%, 100% {
+    transform: rotate(-12deg) translateY(0);
+  }
+
+  50% {
+    transform: rotate(12deg) translateY(-9px);
+  }
+}
+
+/* ENTRADA DE ANIMALES */
+
+@keyframes animalsAppear {
+  0% {
+    opacity: 0;
+    transform: translateY(55px) scale(.88);
+  }
+
+  70% {
+    opacity: 1;
+    transform: translateY(-8px) scale(1.02);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================
+   TABLETS
+========================================= */
+
+@media (max-width: 768px) {
+
+  .story {
+    background-size: cover;
+    background-position: center center;
+
+    width: 100%;
+    max-width: 100%;
+
+    overflow-x: hidden;
+
+    padding: 15px 10px 80px;
+  }
+
+  .story img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .title-banner {
+    width: 95%;
+    margin-top: 5px;
+  }
+
+  .forest-message {
+    margin-top: 20px;
+  }
+
+  .animal-stage {
+    width: 100%;
+    min-height: 0;
+    margin-top: 10px;
+  }
+
+  .animals-image {
+    width: 100%;
+  }
+
+  .jeep-wrap {
+    width: min(96%, 430px);
+    height: 200px;
+    margin-top: -95px;
+  }
+
+  .jeep-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .details-card {
+    margin-top: 8px;
+  }
+}
+
+/* =========================================
+   CELULARES
+========================================= */
+
+@media (max-width: 480px) {
+
+  .intro-card {
+    width: 94%;
+    padding: 30px 18px;
+  }
+
+  .intro-lion {
+    width: 140px;
+    height: 140px;
+  }
+
+  .title-banner {
+    width: 96%;
+    padding: 15px 10px;
+    font-size: 18px;
+  }
+
+  .forest-message {
+    margin-top: 20px;
+  }
+
+  .forest-message span {
+    font-size: 17px;
+  }
+
+  .forest-message h2 {
+    font-size: 23px;
+  }
+
+  .animal-stage {
+    margin-top: 8px;
+  }
+
+  .animals-image {
+    width: 100%;
+  }
+
+  .jeep-wrap {
+    width: 100%;
+    height: 180px;
+    margin-top: -85px;
+  }
+
+  .details-card {
+    width: 96%;
+    padding: 28px 17px;
+    border-width: 3px;
+  }
+
+  .details-card h2 {
+    font-size: 32px;
+  }
+
+  .details-card h3 {
+    font-size: 22px;
+  }
+
+  .photo-frame {
+    width: 150px;
+    height: 150px;
+  }
+
+  .music-control {
+    right: 9px;
+    bottom: 9px;
+    padding: 5px 9px;
+  }
+}
+
+/* =========================================
+   ACCESIBILIDAD
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* =========================================
+   NUEVAS SECCIONES INTERACTIVAS
+========================================= */
+
+.extra-section {
+  position: relative;
+  width: 100%;
+  margin-top: 24px;
+  padding: 23px 16px;
+
+  background: rgba(255,255,255,.52);
+  border: 1px solid #e3d8bd;
+  border-radius: 15px;
+
+  box-shadow: 0 5px 15px rgba(95, 91, 64, .06);
+}
+
+.section-eyebrow {
+  display: block;
+  color: #879b75;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.extra-section h3 {
+  color: #79533f;
+  font: 700 22px 'Playfair Display', serif;
+  margin: 5px 0 12px;
+  text-shadow: none;
+}
+
+.extra-section p {
+  color: #806c58;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   CUENTA REGRESIVA
+========================================= */
+
+.countdown-section {
+  background:
+    radial-gradient(circle at top, #ffffff, transparent 75%),
+    linear-gradient(145deg, #f4eddf, #fffaf0);
+
+  border: 1px solid #d6bd91;
+}
+
+.countdown-section h3 {
+  font-size: 25px;
+  color: #bd778e;
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+  margin: 17px 0 12px;
+}
+
+.countdown-unit {
+  min-width: 0;
+  padding: 12px 4px 9px;
+  background: #fffdf7;
+  border: 1px solid #e6d9bd;
+  border-radius: 10px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.countdown-unit strong {
+  font: 700 clamp(22px, 6vw, 30px) 'Playfair Display', serif;
+  color: #526d55;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-unit span {
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #bd778e;
+}
+
+#countdownMessage {
+  color: #879b75;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* =========================================
+   ICONOS DE SECCIÓN
+========================================= */
+
+.section-icon {
+  font-size: 27px;
+  margin-bottom: 7px;
+}
+
+/* =========================================
+   CÓDIGO DE VESTIMENTA
+========================================= */
+
+.dress-code-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  margin-top: 15px;
+  padding: 9px 17px;
+
+  border: 1px solid #c7d1b9;
+  border-radius: 30px;
+
+  background: #eef1e6;
+  color: #526d55;
+
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+/* =========================================
+   RECOMENDACIONES
+========================================= */
+
+.recommendations-list {
+  list-style: none;
+  margin-top: 13px;
+  text-align: left;
+}
+
+.recommendations-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+
+  padding: 8px 4px;
+
+  border-bottom: 1px dashed #ded4bd;
+
+  color: #806c58;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.recommendations-list li:last-child {
+  border-bottom: none;
+}
+
+.recommendations-list li span {
+  color: #bd778e;
+  font-weight: 800;
+}
+
+/* =========================================
+   UBICACIÓN Y GOOGLE MAPS
+========================================= */
+
+.location-section {
+  background:
+    linear-gradient(145deg, #f1f2e9, #fffaf0);
+  border-color: #c7d1b9;
+}
+
+#locationAddress {
+  margin: 10px 0 16px;
+  font-weight: 600;
+}
+
+.secondary-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 11px 21px;
+
+  background: #60784f;
+  color: white;
+
+  border-radius: 30px;
+  text-decoration: none;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+
+  box-shadow: 0 5px 12px rgba(36,48,28,.18);
+  transition: .25s;
+}
+
+.secondary-action:hover {
+  background: #3e5c3d;
+  transform: translateY(-3px);
+}
+
+/* =========================================
+   BOTONES DE ACCIÓN
+========================================= */
+
+.actions-section {
+  background: linear-gradient(145deg, #fff7f1, #f8eee4);
+  border-color: #e4c9c4;
+}
+
+.actions-section h3 {
+  color: #bd778e;
+}
+
+.actions-section .rsvp {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  margin: 15px auto 12px;
+  padding: 14px 17px;
+  line-height: 1.5;
+  font-size: 10px;
+}
+
+.calendar-btn {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto;
+
+  padding: 13px 16px;
+
+  border: 1px solid #b7c4a9;
+  border-radius: 30px;
+
+  background: #edf1e7;
+  color: #526d55;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .5px;
+
+  transition: .25s;
+}
+
+.calendar-btn:hover {
+  background: #dfe8d6;
+  transform: translateY(-2px);
+}
+
+.calendar-message {
+  margin-top: 10px;
+  color: #71835e !important;
+  font-size: 11px !important;
+  font-weight: 700;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 480px) {
+
+  .extra-section {
+    padding: 21px 13px;
+    margin-top: 19px;
+  }
+
+  .extra-section h3 {
+    font-size: 20px;
+  }
+
+  .countdown-grid {
+    gap: 5px;
+  }
+
+  .countdown-unit {
+    padding: 10px 2px 8px;
+  }
+
+  .countdown-unit span {
+    font-size: 7px;
+    letter-spacing: .5px;
+  }
+
+  .actions-section .rsvp,
+  .calendar-btn {
+    max-width: 100%;
+  }
+}
+
+/* =========================================
+   PORTADA SAFARI - NUEVA AMBIENTACIÓN
+   Agregar al final de styles.css
+========================================= */
+
+.intro {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(23, 49, 35, .20),
+      rgba(34, 56, 37, .08) 48%,
+      rgba(22, 43, 29, .30)
+    ),
+    radial-gradient(
+      ellipse at 50% 42%,
+      #f5e9c9 0%,
+      #d9d8ae 48%,
+      #879b75 100%
+    );
+
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+/* Luz de fondo */
+
+.intro-sky {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+
+  background:
+    radial-gradient(
+      circle at 50% 18%,
+      rgba(255, 241, 190, .85),
+      transparent 38%
+    ),
+    linear-gradient(
+      180deg,
+      #dce5c5 0%,
+      #e9e3bd 48%,
+      #9cac7d 100%
+    );
+}
+
+/* Sol de la expedición */
+
+.intro-sun {
+  position: absolute;
+  z-index: -1;
+  width: 180px;
+  height: 180px;
+  top: 7%;
+  left: calc(50% - 90px);
+
+  border-radius: 50%;
+  background: rgba(255, 237, 177, .55);
+  box-shadow: 0 0 75px rgba(255, 238, 178, .55);
+
+  animation: safariSunGlow 5s ease-in-out infinite;
+}
+
+/* Tarjeta de bienvenida */
+
+.intro-card {
+  width: min(91%, 440px);
+  padding: 30px 25px 27px;
+
+  border: 2px solid #a4a77b;
+  border-radius: 22px;
+
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(255,255,255,.95),
+      transparent 60%
+    ),
+    linear-gradient(
+      145deg,
+      #fffaf0,
+      #f4ecd9
+    );
+
+  box-shadow:
+    0 20px 55px rgba(37, 55, 34, .28),
+    inset 0 0 0 5px rgba(255,255,255,.42);
+
+  animation: introCardArrival 1s ease-out both;
+}
+
+/* Sello de exploradores */
+
+.expedition-stamp {
+  width: fit-content;
+  min-width: 180px;
+  margin: 0 auto 18px;
+  padding: 9px 17px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+
+  color: #526d55;
+  background: #edf0df;
+  border: 1px dashed #879b75;
+  border-radius: 10px;
+
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.stamp-icon {
+  font-size: 25px;
+  margin-bottom: 2px;
+}
+
+.stamp-line {
+  width: 55px;
+  height: 1px;
+  margin: 4px 0;
+  background: #b6a77d;
+}
+
+.expedition-stamp small {
+  font-size: 8px;
+  letter-spacing: 3px;
+  color: #bd778e;
+}
+
+/* Textos */
+
+.intro .eyebrow {
+  color: #71835e;
+  letter-spacing: 3px;
+}
+
+.intro-lion {
+  width: 165px;
+  height: 165px;
+  margin: 15px auto 8px;
+
+  filter: drop-shadow(0 12px 9px rgba(73, 67, 38, .22));
+
+  animation: lionHello 3s ease-in-out infinite;
+}
+
+.intro-title-decoration {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 13px;
+  margin: 2px 0 8px;
+
+  color: #879b75;
+  font-size: 15px;
+}
+
+.intro h1 {
+  color: #526d55;
+  font-size: clamp(48px, 12vw, 72px);
+  line-height: .98;
+  text-shadow: 0 2px 0 rgba(255,255,255,.65);
+}
+
+.intro h1 em {
+  color: #bd778e;
+}
+
+.intro-description {
+  color: #796c51 !important;
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 16px 0 12px !important;
+}
+
+.explorer-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  margin: 15px 0 18px;
+
+  color: #879b75;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+/* Botón de expedición */
+
+.primary-btn {
+  width: min(100%, 310px);
+  min-height: 52px;
+  padding: 13px 17px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  border: 2px solid #526d55;
+  border-radius: 12px;
+
+  color: #fffaf0;
+  background: linear-gradient(135deg, #71885c, #405e43);
+
+  box-shadow:
+    0 6px 0 #344d38,
+    0 11px 20px rgba(49, 75, 47, .23);
+
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .7px;
+
+  transition: transform .25s, box-shadow .25s;
+}
+
+.primary-btn:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 9px 0 #344d38,
+    0 14px 22px rgba(49, 75, 47, .25);
+}
+
+.primary-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 3px 0 #344d38;
+}
+
+.btn-leaf {
+  font-size: 17px;
+}
+
+.btn-arrow {
+  font-size: 17px;
+}
+
+.hint {
+  color: #8b8b68;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  margin-top: 22px;
+}
+
+.hint-paw {
+  margin-right: 5px;
+}
+
+/* Vegetación en las esquinas */
+
+.jungle-corner {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  font-size: clamp(65px, 15vw, 125px);
+  filter: drop-shadow(0 8px 7px rgba(36, 54, 34, .20));
+}
+
+.jungle-left {
+  left: -22px;
+  bottom: 4%;
+  transform: rotate(-20deg);
+}
+
+.jungle-right {
+  right: -20px;
+  top: 5%;
+  transform: rotate(18deg);
+}
+
+.intro-vine {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  color: #526d55;
+  opacity: .65;
+  font-size: 100px;
+  pointer-events: none;
+}
+
+.vine-left {
+  left: -25px;
+  transform: rotate(90deg);
+}
+
+.vine-right {
+  right: -25px;
+  transform: rotate(-90deg) scaleX(-1);
+}
+
+/* Huellas */
+
+.paw-trail {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+  opacity: .45;
+  pointer-events: none;
+}
+
+.paw-trail span {
+  display: block;
+  font-size: 22px;
+  animation: pawPrint 3s ease-in-out infinite;
+}
+
+.paw-trail span:nth-child(2) {
+  margin-left: 18px;
+  animation-delay: .5s;
+}
+
+.paw-trail span:nth-child(3) {
+  margin-left: 2px;
+  animation-delay: 1s;
+}
+
+.paw-trail-left {
+  left: 5%;
+  top: 23%;
+  transform: rotate(-25deg);
+}
+
+.paw-trail-right {
+  right: 5%;
+  bottom: 20%;
+  transform: rotate(25deg);
+}
+
+.paw-trail-right span {
+  animation-delay: .7s;
+}
+
+/* Hojas flotantes */
+
+.intro-floating {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  font-size: 30px;
+  opacity: .75;
+  animation: floating 5s ease-in-out infinite;
+}
+
+.intro-floating-one {
+  top: 23%;
+  left: 12%;
+}
+
+.intro-floating-two {
+  top: 48%;
+  right: 8%;
+  animation-delay: 1.3s;
+}
+
+.intro-floating-three {
+  bottom: 12%;
+  left: 22%;
+  color: #bd778e;
+  animation-delay: 2s;
+}
+
+.intro-bottom-vegetation {
+  position: absolute;
+  z-index: 1;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 9px 0;
+
+  text-align: center;
+  font-size: clamp(20px, 5vw, 34px);
+
+  background: linear-gradient(
+    0deg,
+    rgba(52, 78, 48, .18),
+    transparent
+  );
+
+  pointer-events: none;
+}
+
+/* Transición de salida de la portada */
+
+.intro.intro-leaving .intro-card {
+  animation: introCardDeparture .65s ease forwards;
+}
+
+.intro.intro-leaving .jungle-corner,
+.intro.intro-leaving .intro-floating,
+.intro.intro-leaving .paw-trail {
+  opacity: 0;
+  transition: opacity .5s ease;
+}
+
+/* Animaciones */
+
+@keyframes safariSunGlow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: .75;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes introCardArrival {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes introCardDeparture {
+  to {
+    opacity: 0;
+    transform: translateY(-25px) scale(.94);
+  }
+}
+
+@keyframes pawPrint {
+  0%, 100% {
+    opacity: .25;
+    transform: scale(.9) rotate(-8deg);
+  }
+  50% {
+    opacity: .75;
+    transform: scale(1.12) rotate(8deg);
+  }
+}
+
+/* Ajustes para móviles */
+
+@media (max-width: 480px) {
+  .intro {
+    padding: 18px 10px;
+  }
+
+  .intro-card {
+    width: 94%;
+    padding: 25px 17px;
+  }
+
+  .intro-lion {
+    width: 145px;
+    height: 145px;
+  }
+
+  .expedition-stamp {
+    margin-bottom: 13px;
+  }
+
+  .jungle-left {
+    left: -32px;
+    bottom: 3%;
+  }
+
+  .jungle-right {
+    right: -32px;
+    top: 3%;
+  }
+
+  .paw-trail-left {
+    left: 2%;
+    top: 19%;
+  }
+
+  .paw-trail-right {
+    right: 2%;
+    bottom: 17%;
+  }
+
+  .intro-floating-one {
+    left: 5%;
+  }
+
+  .intro-floating-two {
+    right: 4%;
+  }
+}
+
+/* Accesibilidad */
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-card,
+  .intro-sun,
+  .intro-lion,
+  .paw-trail span,
+  .intro-floating {
+    animation: none !important;
+  }
+}
+
+
+/* =========================================
+   TRANSICIÓN DE ENTRADA A LA EXPEDICIÓN
+========================================= */
+
+.expedition-transition {
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+
+  display: grid;
+  place-items: center;
+
+  background:
+    radial-gradient(
+      circle at center,
+      #e7e5c3,
+      #879b75 75%,
+      #526d55
+    );
+
+  color: #fffaf0;
+  text-align: center;
+}
+
+.transition-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.transition-compass {
+  display: block;
+  font-size: 65px;
+  filter: drop-shadow(0 8px 8px rgba(35, 52, 33, .25));
+}
+
+.transition-content p {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.transition-leaves {
+  font-size: 23px;
+}
+
+
+/* =========================================
+   ESCENA SAFARI - CAMPAMENTO DE EXPLORADORES
+========================================= */
+
+/* Cinta superior de expedición */
+
+.expedition-topline {
+  position: relative;
+  z-index: 5;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+
+  width: fit-content;
+  max-width: 95%;
+  margin: 3px auto 12px;
+  padding: 7px 15px;
+
+  color: #fff8e8;
+  background: rgba(62, 85, 55, .88);
+  border: 1px solid rgba(238, 226, 190, .65);
+  border-radius: 30px;
+
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+
+  box-shadow: 0 4px 12px rgba(40, 53, 35, .2);
+}
+
+.expedition-topline > span:first-child {
+  font-size: 15px;
+}
+
+.expedition-number {
+  padding-left: 8px;
+  border-left: 1px solid rgba(255, 248, 232, .45);
+  color: #f2d6a4;
+  font-size: 8px;
+}
+
+/* Cartel del campamento */
+
+.camp-sign {
+  position: relative;
+  z-index: 4;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  width: min(85%, 310px);
+  margin: 15px auto 0;
+  padding: 10px 13px;
+
+  color: #fff4dc;
+
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.1), transparent),
+    repeating-linear-gradient(
+      0deg,
+      #94704b 0px,
+      #94704b 7px,
+      #80603f 8px,
+      #a17a50 14px
+    );
+
+  border: 3px solid #60462f;
+  border-radius: 7px;
+
+  box-shadow:
+    inset 0 0 0 1px #c6a276,
+    0 6px 14px rgba(48, 35, 24, .25);
+
+  transform: rotate(1deg);
+}
+
+.camp-sign-icon {
+  font-size: 22px;
+}
+
+.camp-sign div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.3;
+}
+
+.camp-sign small {
+  color: #f1d9ae;
+  font-size: 8px;
+  letter-spacing: 2px;
+  font-weight: 800;
+}
+
+.camp-sign strong {
+  font: 700 15px 'Playfair Display', serif;
+  letter-spacing: .5px;
+  color: #fff4dc;
+}
+
+.camp-sign-leaf {
+  font-size: 20px;
+}
+
+/* Vegetación lateral */
+
+.scene-vines {
+  position: absolute;
+  z-index: 3;
+  top: 18%;
+  font-size: clamp(48px, 10vw, 90px);
+  opacity: .82;
+  pointer-events: none;
+  filter: drop-shadow(0 5px 5px rgba(40, 54, 34, .18));
+}
+
+.scene-vines-left {
+  left: -20px;
+  transform: rotate(-25deg);
+}
+
+.scene-vines-right {
+  right: -20px;
+  transform: rotate(20deg);
+}
+
+/* Luciérnagas decorativas */
+
+.firefly {
+  position: absolute;
+  z-index: 2;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff4b7;
+  box-shadow: 0 0 12px 4px rgba(255, 236, 157, .55);
+  pointer-events: none;
+
+  animation: fireflyGlow 3s ease-in-out infinite;
+}
+
+.firefly-one {
+  top: 25%;
+  left: 18%;
+}
+
+.firefly-two {
+  top: 38%;
+  right: 15%;
+  animation-delay: 1s;
+}
+
+.firefly-three {
+  top: 52%;
+  left: 12%;
+  animation-delay: 1.8s;
+}
+
+/* Huellas del camino */
+
+.ground-trail {
+  position: absolute;
+  z-index: 3;
+  top: 52%;
+  right: 4%;
+
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  transform: rotate(-22deg);
+  opacity: .55;
+  pointer-events: none;
+}
+
+.ground-trail span {
+  font-size: 19px;
+}
+
+.ground-trail span:nth-child(even) {
+  margin-left: 17px;
+}
+
+/* Mensaje de bienvenida más integrado */
+
+.forest-message {
+  padding: 13px 15px 10px;
+  max-width: 430px;
+
+  background: rgba(255, 248, 230, .70);
+  border: 1px solid rgba(190, 167, 119, .55);
+  border-radius: 14px;
+
+  box-shadow: 0 5px 16px rgba(61, 61, 37, .08);
+}
+
+.forest-message span {
+  color: #8b7650;
+  font-size: 16px;
+}
+
+.forest-message h2 {
+  color: #526d55;
+  text-shadow: 0 1px 0 rgba(255,255,255,.65);
+}
+
+/* Cartel principal con estética de parque safari */
+
+.title-banner {
+  border-color: #62462e;
+
+  box-shadow:
+    inset 0 0 0 2px #cba477,
+    inset 0 0 18px rgba(48,25,12,.45),
+    0 10px 18px rgba(45,29,16,.25);
+}
+
+/* Animación de llegada del cartel del campamento */
+
+@keyframes fireflyGlow {
+  0%, 100% {
+    opacity: .3;
+    transform: scale(.75);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+
+/* Ajustes móviles */
+
+@media (max-width: 480px) {
+  .expedition-topline {
+    margin-bottom: 9px;
+    gap: 6px;
+    padding: 7px 11px;
+    font-size: 8px;
+  }
+
+  .camp-sign {
+    margin-top: 12px;
+    padding: 9px 10px;
+  }
+
+  .camp-sign strong {
+    font-size: 13px;
+  }
+
+  .scene-vines {
+    top: 20%;
+    font-size: 55px;
+  }
+
+  .ground-trail {
+    right: 1%;
+    top: 49%;
+  }
+
+  .forest-message {
+    width: 95%;
+    padding: 12px 8px;
+  }
+}
+/* =========================================
+   CAMINO SAFARI - LLEGADA DEL JEEP
+========================================= */
+
+.story {
+    position: relative;
+    isolation: isolate;
+}
+
+/* Sendero */
+.safari-route {
+    position: absolute;
+    width: 100%;
+    height: 250px;
+    left: 0;
+    top: 48%;
+    z-index: 2;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* Tierra del camino */
+.route-dirt {
+    position: absolute;
+    width: 115%;
+    height: 150px;
+    left: -7.5%;
+    bottom: 0;
+
+    background:
+        radial-gradient(ellipse at 20% 30%, rgba(255,255,255,.16) 0 2px, transparent 3px),
+        radial-gradient(ellipse at 65% 65%, rgba(91,57,29,.13) 0 2px, transparent 3px),
+        linear-gradient(
+            180deg,
+            #c99a61 0%,
+            #b9824d 45%,
+            #a97042 100%
+        );
+
+    border-radius: 50% 50% 0 0 / 35% 35% 0 0;
+
+    transform: rotate(-3deg);
+    box-shadow:
+        0 -7px 0 rgba(103, 126, 56, .25),
+        0 -13px 0 rgba(219, 191, 126, .35),
+        inset 0 12px 18px rgba(255,255,255,.12);
+}
+
+/* Bordes naturales del sendero */
+.route-edge {
+    position: absolute;
+    width: 120%;
+    height: 14px;
+    left: -10%;
+    bottom: 132px;
+    border-radius: 50%;
+    border-top: 5px solid rgba(235, 208, 150, .8);
+}
+
+.route-edge-left {
+    transform: rotate(-5deg) translateY(-8px);
+}
+
+.route-edge-right {
+    transform: rotate(4deg) translateY(8px);
+    opacity: .55;
+}
+
+/* Vegetación a los costados */
+.route-grass {
+    position: absolute;
+    bottom: 15px;
+    display: flex;
+    align-items: flex-end;
+    gap: 5px;
+    font-size: 30px;
+    filter: drop-shadow(0 3px 2px rgba(0,0,0,.13));
+}
+
+.route-grass-left {
+    left: 3%;
+    transform: rotate(-8deg);
+}
+
+.route-grass-right {
+    right: 3%;
+    transform: rotate(8deg);
+}
+
+.route-grass span:nth-child(2) {
+    font-size: 39px;
+}
+
+.route-grass span:nth-child(3) {
+    font-size: 25px;
+}
+
+/* Huellas que recorren el camino */
+.route-footprints {
+    position: absolute;
+    bottom: 65px;
+    left: 24%;
+    display: flex;
+    gap: 55px;
+    transform: rotate(-12deg);
+    opacity: .65;
+}
+
+.route-footprints span {
+    font-size: 22px;
+    filter: sepia(.5);
+}
+
+.route-footprints span:nth-child(2) {
+    transform: translateY(-18px) rotate(15deg);
+}
+
+.route-footprints span:nth-child(3) {
+    transform: translateY(-5px) rotate(-12deg);
+}
+
+/* =========================================
+   JEEP: MÁS PROTAGONISMO SIN DEFORMARLO
+========================================= */
+
+.jeep-wrap {
+    position: relative;
+    z-index: 4;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+
+    width: 100%;
+    margin-top: -25px;
+    padding: 0 12px 10px;
+
+    pointer-events: none;
+}
+
+/* Mantener la proporción original */
+.jeep-wrap img {
+    display: block;
+    width: min(430px, 76vw);
+    height: auto;
+    object-fit: contain;
+
+    filter:
+        drop-shadow(0 12px 7px rgba(45, 39, 24, .25));
+
+    transform-origin: center bottom;
+}
+
+/* Sombra suave bajo el vehículo */
+.jeep-wrap::after {
+    content: "";
+    position: absolute;
+    width: min(330px, 65vw);
+    height: 20px;
+    bottom: 3px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    background: rgba(55, 43, 26, .22);
+    filter: blur(10px);
+    border-radius: 50%;
+    z-index: -1;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .safari-route {
+        height: 190px;
+        top: 49%;
+    }
+
+    .route-dirt {
+        height: 115px;
+    }
+
+    .route-edge {
+        bottom: 100px;
+    }
+
+    .route-grass {
+        font-size: 22px;
+    }
+
+    .route-grass span:nth-child(2) {
+        font-size: 30px;
+    }
+
+    .route-footprints {
+        bottom: 48px;
+        gap: 30px;
+    }
+
+    .route-footprints span {
+        font-size: 17px;
+    }
+
+    .jeep-wrap img {
+        width: min(350px, 84vw);
+    }
+}
+
+/* =========================================
+   AJUSTE FINAL DEL CAMINO Y DEL JEEP
+   ========================================= */
+
+/* El camino queda detrás de las ilustraciones */
+.safari-route {
+  z-index: 3;
+  top: 48%;
+  pointer-events: none;
+}
+
+/* Vegetación del camino */
+.route-grass {
+  z-index: 2;
+  opacity: 0;
+}
+
+/* Huellas */
+.route-footprints {
+  z-index: 2;
+}
+
+/* Animales originales */
+.animal-stage {
+  position: relative;
+  z-index: 5;
+}
+
+/* Jeep original: sin deformar */
+.jeep-wrap {
+  position: relative;
+  z-index: 6;
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+
+  width: 100%;
+  height: auto;
+  min-height: 0;
+
+  margin-top: -25px;
+  padding: 0 12px 10px;
+
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Mantener proporciones originales */
+.jeep-wrap .jeep-image {
+  display: block;
+
+  width: min(430px, 76vw);
+  max-width: 100%;
+  height: auto;
+
+  object-fit: contain;
+  object-position: center;
+
+  filter: drop-shadow(
+    0 12px 7px rgba(45, 39, 24, .25)
+  );
+}
+
+/* Sombra del jeep */
+.jeep-wrap::after {
+  content: "";
+
+  position: absolute;
+  z-index: -1;
+
+  width: min(330px, 65vw);
+  height: 20px;
+
+  bottom: 3px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  background: rgba(55, 43, 26, .22);
+  filter: blur(10px);
+  border-radius: 50%;
+}
+
+/* Evitar que el camino invada la tarjeta */
+.details-card {
+  position: relative;
+  z-index: 8;
+}
+
+/* Adaptación móvil */
+@media (max-width: 600px) {
+
+  .safari-route {
+    height: 190px;
+    top: 49%;
+  }
+
+  .route-dirt {
+    height: 115px;
+  }
+
+  .route-edge {
+    bottom: 100px;
+  }
+
+  .route-grass {
+    font-size: 22px;
+  }
+
+  .route-grass span:nth-child(2) {
+    font-size: 30px;
+  }
+
+  .route-footprints {
+    bottom: 48px;
+    gap: 30px;
+  }
+
+  .route-footprints span {
+    font-size: 17px;
+  }
+
+  .jeep-wrap {
+    margin-top: -25px;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .jeep-wrap .jeep-image {
+    width: min(350px, 84vw);
+    height: auto;
+  }
+}
+
+
+#jeepWrap {
+    position: relative;
+    z-index: 6;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    width: 100%;
+    margin-top: -25px;
+    padding: 0 12px 10px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+#jeepWrap img,
+.jeep-image {
+    display: block;
+    width: min(430px, 76vw);
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+    transform-origin: center bottom;
+}
+
+/* =========================================================
+   NUEVAS INTERACCIONES DE LA EXPEDICIÓN SAFARI
+   Añadir al final de styles.css
+   ========================================================= */
+
+/* Transición de inicio */
+.expedition-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+  background: #15283f;
+  color: #f3ebdd;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .4s ease;
+}
+
+.expedition-transition.is-visible {
+  opacity: 1;
+}
+
+.expedition-transition p {
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: 800;
+}
+
+.transition-compass {
+  width: 82px;
+  height: 82px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #d8ad78;
+  border-radius: 50%;
+  color: #d8ad78;
+  font-size: 42px;
+}
+
+/* Control de sonidos */
+.safari-sound-toggle {
+  position: fixed;
+  z-index: 1000;
+  right: 18px;
+  bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 15px;
+  border: 1px solid rgba(216, 173, 120, .7);
+  border-radius: 30px;
+  background: #15283f;
+  color: #fff9ef;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, .2);
+  transition: .25s ease;
+}
+
+.safari-sound-toggle:hover {
+  transform: translateY(-3px);
+}
+
+.safari-sound-toggle .sound-icon {
+  color: #d8ad78;
+  font-size: 19px;
+}
+
+.safari-sound-toggle.is-muted {
+  opacity: .72;
+  background: #555;
+}
+
+/* Hojas decorativas */
+.leaf-decoration {
+  position: absolute;
+  z-index: 1;
+  color: rgba(216, 173, 120, .55);
+  font-size: 15px;
+  pointer-events: none;
+  animation: safariLeafFloat 5s ease-in-out infinite;
+}
+
+@keyframes safariLeafFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+    opacity: .35;
+  }
+  50% {
+    transform: translateY(-13px) rotate(35deg);
+    opacity: .8;
+  }
+}
+
+/* Animales interactivos */
+.animals-interactive {
+  cursor: pointer;
+  transform-origin: center bottom;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.animals-interactive:focus-visible {
+  outline: 3px solid #d8ad78;
+  outline-offset: 7px;
+  border-radius: 12px;
+}
+
+.animal-reaction {
+  animation: animalDiscovery .65s ease;
+}
+
+@keyframes animalDiscovery {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.055) rotate(-1deg); }
+  65% { transform: scale(.98) rotate(1deg); }
+  100% { transform: scale(1); }
+}
+
+/* Elementos sorpresa */
+.jungle-clickable {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.jungle-reaction {
+  animation: jungleSurprise .55s ease;
+}
+
+@keyframes jungleSurprise {
+  0%, 100% { transform: translateY(0); }
+  35% { transform: translateY(-8px) rotate(-1deg); }
+  70% { transform: translateY(2px) rotate(1deg); }
+}
+
+.safari-surprise {
+  position: fixed;
+  z-index: 10010;
+  left: 50%;
+  bottom: 82px;
+  width: max-content;
+  max-width: min(88vw, 360px);
+  padding: 13px 20px;
+  border: 1px solid #d8ad78;
+  border-radius: 14px;
+  background: #15283f;
+  color: #fff9ef;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, .25);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 12px);
+  transition: .3s ease;
+  pointer-events: none;
+}
+
+.safari-surprise.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+/* Botón de pasaporte */
+.safari-feature-actions {
+  display: flex;
+  justify-content: center;
+  margin: 28px auto;
+  width: 100%;
+}
+
+.safari-feature-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 24px;
+  border: 1px solid #d8ad78;
+  border-radius: 5px;
+  background: #15283f;
+  color: #fff9ef;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.safari-feature-button:hover {
+  background: #243e5c;
+  transform: translateY(-3px);
+}
+
+.safari-feature-button span {
+  color: #d8ad78;
+  font-size: 20px;
+}
+
+/* Pasaporte */
+.passport-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10020;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: rgba(8, 18, 29, .82);
+  opacity: 0;
+  visibility: hidden;
+  transition: .3s ease;
+  overflow-y: auto;
+}
+
+.passport-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.passport-panel {
+  position: relative;
+  width: min(100%, 490px);
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 14px;
+  border: 1px solid #d8ad78;
+  border-radius: 8px;
+  background: #f3ebdd;
+  color: #15283f;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, .35);
+  transform: translateY(20px) scale(.97);
+  transition: .35s ease;
+}
+
+.passport-modal.is-open .passport-panel {
+  transform: translateY(0) scale(1);
+}
+
+.passport-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 2;
+  width: 35px;
+  height: 35px;
+  border: 1px solid rgba(255, 255, 255, .5);
+  border-radius: 50%;
+  background: rgba(21, 40, 63, .6);
+  color: white;
+  font-size: 25px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.passport-cover {
+  padding: 35px 22px;
+  background: #15283f;
+  color: #fff9ef;
+  text-align: center;
+  border: 1px solid #d8ad78;
+}
+
+.passport-emblem {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 17px;
+  border: 1px solid #d8ad78;
+  border-radius: 50%;
+  color: #d8ad78;
+  font-size: 30px;
+}
+
+.passport-kicker,
+.passport-number {
+  color: #d8ad78;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.passport-cover h2 {
+  margin: 13px 0;
+  font-family: Georgia, serif;
+  font-size: clamp(20px, 5vw, 27px);
+  letter-spacing: 2px;
+}
+
+.passport-name {
+  margin: 20px 0;
+  color: #fff9ef;
+  font-family: Georgia, serif;
+  font-size: 19px;
+}
+
+.passport-inside {
+  padding: 25px 14px 18px;
+  text-align: center;
+}
+
+.passport-inside h3 {
+  margin: 0 0 9px;
+  font-family: Georgia, serif;
+  font-size: 18px;
+  letter-spacing: 1px;
+}
+
+.passport-inside > p {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.passport-stamps {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.passport-stamp {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  width: 95px;
+  height: 95px;
+  border: 2px dashed #a98a63;
+  border-radius: 50%;
+  background: transparent;
+  color: #a98a63;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.passport-stamp span {
+  font-size: 30px;
+}
+
+.passport-stamp small {
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.passport-stamp.is-stamped {
+  border: 3px solid #315b45;
+  background: rgba(49, 91, 69, .1);
+  color: #315b45;
+  transform: rotate(-9deg) scale(1.06);
+}
+
+.passport-progress {
+  color: #15283f;
+  font-weight: 800;
+}
+
+.passport-complete {
+  color: #315b45;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+/* Galería */
+.safari-gallery {
+  width: min(100%, 700px);
+  margin: 35px auto;
+  padding: 25px 18px;
+  border: 1px solid rgba(216, 173, 120, .65);
+  border-radius: 8px;
+  background: rgba(243, 235, 221, .96);
+  color: #15283f;
+  text-align: center;
+}
+
+.gallery-kicker,
+.map-kicker {
+  color: #9a744b;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.gallery-heading h3,
+.map-copy h3 {
+  margin: 9px 0;
+  font-family: Georgia, serif;
+  font-size: 22px;
+  letter-spacing: 1px;
+}
+
+.gallery-heading p {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.gallery-upload {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin: 17px auto;
+  padding: 13px 19px;
+  border-radius: 4px;
+  background: #15283f;
+  color: #fff9ef;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.gallery-upload span {
+  color: #d8ad78;
+  font-size: 20px;
+}
+
+.gallery-upload input {
+  display: none;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.gallery-photo {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 3px solid #fff9ef;
+  background: #e4d8c5;
+  box-shadow: 0 3px 10px rgba(21, 40, 63, .15);
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.gallery-photo:hover {
+  transform: translateY(-3px);
+}
+
+.gallery-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery-note {
+  margin-top: 15px;
+  color: #746b5e;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* Visor de fotografías */
+.gallery-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 10030;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  background: rgba(8, 18, 29, .92);
+  opacity: 0;
+  visibility: hidden;
+  transition: .25s ease;
+}
+
+.gallery-viewer.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.gallery-viewer img {
+  display: block;
+  max-width: 95%;
+  max-height: 85vh;
+  object-fit: contain;
+  border: 4px solid #fff9ef;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, .4);
+}
+
+.gallery-viewer-close {
+  position: absolute;
+  top: 20px;
+  right: 22px;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #d8ad78;
+  border-radius: 50%;
+  background: #15283f;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* Mapa de expedición */
+.expedition-map-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: min(100%, 700px);
+  margin: 30px auto;
+  padding: 25px;
+  overflow: hidden;
+  border: 1px solid rgba(216, 173, 120, .7);
+  border-radius: 8px;
+  background: #15283f;
+  color: #fff9ef;
+}
+
+.map-decoration {
+  flex: 0 0 65px;
+  display: grid;
+  place-items: center;
+  width: 65px;
+  height: 65px;
+  border: 1px solid #d8ad78;
+  border-radius: 50%;
+  color: #d8ad78;
+  font-size: 39px;
+}
+
+.map-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.map-copy h3 {
+  color: #fff9ef;
+}
+
+.map-copy p {
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.map-open-button {
+  margin-top: 10px;
+  padding: 12px 16px;
+  border: 1px solid #d8ad78;
+  border-radius: 3px;
+  background: transparent;
+  color: #d8ad78;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.map-open-button:hover {
+  background: #d8ad78;
+  color: #15283f;
+}
+
+/* Ajustes para móviles */
+@media (max-width: 600px) {
+  .safari-sound-toggle {
+    right: 10px;
+    bottom: 10px;
+    padding: 9px 12px;
+    font-size: 9px;
+  }
+
+  .safari-surprise {
+    bottom: 65px;
+    font-size: 12px;
+  }
+
+  .passport-panel {
+    padding: 9px;
+  }
+
+  .passport-cover {
+    padding: 28px 14px;
+  }
+
+  .passport-stamps {
+    gap: 7px;
+  }
+
+  .passport-stamp {
+    width: 82px;
+    height: 82px;
+  }
+
+  .passport-stamp span {
+    font-size: 25px;
+  }
+
+  .passport-stamp small {
+    font-size: 7px;
+  }
+
+  .expedition-map-card {
+    gap: 12px;
+    padding: 18px 14px;
+  }
+
+  .map-decoration {
+    flex-basis: 48px;
+    width: 48px;
+    height: 48px;
+    font-size: 29px;
+  }
+
+  .map-copy h3 {
+    font-size: 18px;
+  }
+
+  .map-open-button {
+    font-size: 9px;
+    padding: 11px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leaf-decoration,
+  .animal-reaction,
+  .jungle-reaction {
+    animation: none !important;
+  }
+
+  .passport-panel,
+  .passport-modal,
+  .gallery-viewer,
+  .safari-surprise {
+    transition: none !important;
+  }
+}
+
+
+/* =========================================================
+   ÁUREA SAFARI — PASAPORTE, GALERÍA Y MAPA
+   Paleta original de la invitación
+   ========================================================= */
+
+:root {
+  --safari-navy: #15283F;
+  --safari-dark: #0D1B2B;
+  --safari-cream: #F3EBDD;
+  --safari-gold: #D8AD78;
+  --safari-ivory: #FFF9EF;
+}
+
+/* CONTENEDORES GENERALES */
+
+.safari-gallery,
+.expedition-map-card {
+  width: min(100%, 700px);
+  margin: 35px auto;
+  border: 1px solid rgba(216, 173, 120, .75);
+  border-radius: 5px;
+  box-shadow: 0 12px 30px rgba(13, 27, 43, .12);
+}
+
+/* GALERÍA */
+
+.safari-gallery {
+  padding: 30px 22px;
+  background: var(--safari-cream);
+  color: var(--safari-navy);
+  text-align: center;
+}
+
+.gallery-kicker {
+  color: #9A744B;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.gallery-heading h3 {
+  margin: 12px 0;
+  color: var(--safari-navy);
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: 500;
+  letter-spacing: 2px;
+}
+
+.gallery-heading p {
+  color: var(--safari-navy);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.gallery-upload {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: 20px auto;
+  padding: 13px 22px;
+  border: 1px solid var(--safari-gold);
+  border-radius: 3px;
+  background: var(--safari-navy);
+  color: var(--safari-ivory);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.gallery-upload:hover {
+  background: var(--safari-dark);
+  box-shadow: 0 5px 15px rgba(13, 27, 43, .2);
+  transform: translateY(-2px);
+}
+
+.gallery-upload span {
+  color: var(--safari-gold);
+  font-size: 20px;
+}
+
+.gallery-upload input {
+  display: none;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.gallery-photo {
+  overflow: hidden;
+  aspect-ratio: 1;
+  padding: 4px;
+  border: 1px solid var(--safari-gold);
+  border-radius: 2px;
+  background: var(--safari-ivory);
+  box-shadow: 0 4px 12px rgba(13, 27, 43, .12);
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.gallery-photo:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(13, 27, 43, .2);
+}
+
+.gallery-photo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.gallery-note {
+  margin-top: 18px;
+  color: #75634F;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+/* MAPA DE EXPEDICIÓN */
+
+.expedition-map-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 28px;
+  overflow: hidden;
+  background: var(--safari-navy);
+  color: var(--safari-ivory);
+}
+
+.expedition-map-card::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(216, 173, 120, .28);
+  pointer-events: none;
+}
+
+.map-decoration {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 68px;
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border: 1px solid var(--safari-gold);
+  border-radius: 50%;
+  color: var(--safari-gold);
+  font-family: Georgia, serif;
+  font-size: 39px;
+}
+
+.map-copy {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+}
+
+.map-kicker {
+  color: var(--safari-gold);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.map-copy h3 {
+  margin: 10px 0;
+  color: var(--safari-ivory);
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+.map-copy p {
+  color: var(--safari-cream);
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.map-open-button {
+  margin-top: 12px;
+  padding: 12px 18px;
+  border: 1px solid var(--safari-gold);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--safari-gold);
+  font-family: inherit;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.map-open-button:hover {
+  background: var(--safari-gold);
+  color: var(--safari-dark);
+}
+
+/* PASAPORTE */
+
+.passport-modal {
+  background: rgba(13, 27, 43, .88);
+  backdrop-filter: blur(5px);
+}
+
+.passport-panel {
+  padding: 12px;
+  border: 1px solid var(--safari-gold);
+  border-radius: 3px;
+  background: var(--safari-cream);
+  color: var(--safari-navy);
+  box-shadow: 0 25px 70px rgba(0, 0, 0, .4);
+}
+
+.passport-cover {
+  position: relative;
+  padding: 38px 22px;
+  border: 1px solid var(--safari-gold);
+  background: var(--safari-navy);
+  color: var(--safari-ivory);
+}
+
+.passport-cover::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(216, 173, 120, .3);
+  pointer-events: none;
+}
+
+.passport-emblem {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 20px;
+  border: 1px solid var(--safari-gold);
+  border-radius: 50%;
+  color: var(--safari-gold);
+  font-family: Georgia, serif;
+  font-size: 34px;
+}
+
+.passport-kicker,
+.passport-number {
+  position: relative;
+  color: var(--safari-gold);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.passport-cover h2 {
+  position: relative;
+  color: var(--safari-ivory);
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: 500;
+  letter-spacing: 2px;
+}
+
+.passport-name {
+  position: relative;
+  color: var(--safari-cream);
+  font-family: Georgia, serif;
+  font-size: 19px;
+}
+
+.passport-inside {
+  padding: 27px 15px 20px;
+  background: var(--safari-cream);
+  text-align: center;
+}
+
+.passport-inside h3 {
+  color: var(--safari-navy);
+  font-family: Georgia, serif;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+.passport-inside > p {
+  color: var(--safari-navy);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.passport-stamp {
+  border: 1px dashed var(--safari-gold);
+  background: var(--safari-ivory);
+  color: #A17B50;
+}
+
+.passport-stamp span {
+  color: var(--safari-gold);
+}
+
+.passport-stamp.is-stamped {
+  border: 2px solid var(--safari-navy);
+  background: var(--safari-navy);
+  color: var(--safari-gold);
+  transform: rotate(-8deg) scale(1.05);
+}
+
+.passport-stamp.is-stamped span {
+  color: var(--safari-gold);
+}
+
+.passport-progress {
+  color: var(--safari-navy);
+  font-weight: 800;
+}
+
+.passport-complete {
+  color: var(--safari-navy);
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.passport-close {
+  background: var(--safari-dark);
+  color: var(--safari-gold);
+  border: 1px solid var(--safari-gold);
+}
+
+/* VISOR DE FOTOGRAFÍAS */
+
+.gallery-viewer {
+  background: rgba(13, 27, 43, .95);
+}
+
+.gallery-viewer img {
+  border: 3px solid var(--safari-gold);
+  background: var(--safari-cream);
+}
+
+.gallery-viewer-close {
+  border: 1px solid var(--safari-gold);
+  background: var(--safari-navy);
+  color: var(--safari-gold);
+}
+
+/* BOTÓN DEL PASAPORTE */
+
+.safari-feature-button {
+  border: 1px solid var(--safari-gold);
+  border-radius: 2px;
+  background: var(--safari-navy);
+  color: var(--safari-ivory);
+  letter-spacing: 2px;
+}
+
+.safari-feature-button:hover {
+  background: var(--safari-dark);
+  color: var(--safari-gold);
+}
+
+.safari-feature-button span {
+  color: var(--safari-gold);
+}
+
+/* AJUSTES MÓVILES */
+
+@media (max-width: 600px) {
+  .safari-gallery {
+    padding: 24px 14px;
+  }
+
+  .gallery-heading h3 {
+    font-size: 21px;
+  }
+
+  .expedition-map-card {
+    gap: 13px;
+    padding: 21px 16px;
+  }
+
+  .map-decoration {
+    flex-basis: 48px;
+    width: 48px;
+    height: 48px;
+    font-size: 29px;
+  }
+
+  .map-copy h3 {
+    font-size: 18px;
+  }
+
+  .map-open-button {
+    padding: 11px 12px;
+    font-size: 8px;
+  }
+
+  .passport-cover h2 {
+    font-size: 21px;
+  }
+
+  .passport-stamps {
+    gap: 7px;
+  }
+
+  .passport-stamp {
+    width: 82px;
+    height: 82px;
+  }
+}
+
+/* PALETA SAFARI: VERDES Y TONOS TIERRA */
+
+:root {
+  --safari-forest: #183B2D;
+  --safari-deep: #10291F;
+  --safari-green: #54734D;
+  --safari-sage: #9EAE8C;
+  --safari-cream: #FFF8E9;
+  --safari-gold: #D6B579;
+  --safari-brown: #72533B;
+  --safari-sand: #E8D8B8;
+}
+
+/* GALERÍA */
+
+.safari-gallery {
+  background: var(--safari-cream);
+  color: var(--safari-forest);
+  border: 1px solid var(--safari-gold);
+  border-radius: 6px;
+  box-shadow: 0 10px 25px rgba(24,59,45,.10);
+}
+
+.gallery-kicker {
+  color: var(--safari-brown);
+}
+
+.gallery-heading h3 {
+  color: var(--safari-forest);
+  font-family: Georgia, serif;
+  font-weight: 500;
+  letter-spacing: 2px;
+}
+
+.gallery-heading p {
+  color: var(--safari-brown);
+}
+
+.gallery-upload {
+  background: var(--safari-forest);
+  color: var(--safari-cream);
+  border: 1px solid var(--safari-gold);
+}
+
+.gallery-upload:hover {
+  background: var(--safari-deep);
+}
+
+.gallery-upload span {
+  color: var(--safari-gold);
+}
+
+.gallery-photo {
+  background: var(--safari-cream);
+  border: 1px solid var(--safari-gold);
+  box-shadow: 0 4px 12px rgba(24,59,45,.12);
+}
+
+.gallery-note {
+  color: var(--safari-brown);
+}
+
+/* MAPA */
+
+.expedition-map-card {
+  background: var(--safari-forest);
+  color: var(--safari-cream);
+  border: 1px solid var(--safari-gold);
+  border-radius: 6px;
+}
+
+.expedition-map-card::before {
+  border-color: rgba(214,181,121,.35);
+}
+
+.map-decoration {
+  border-color: var(--safari-gold);
+  color: var(--safari-gold);
+}
+
+.map-kicker {
+  color: var(--safari-sage);
+}
+
+.map-copy h3 {
+  color: var(--safari-cream);
+  font-family: Georgia, serif;
+  font-weight: 500;
+}
+
+.map-copy p {
+  color: var(--safari-cream);
+}
+
+.map-open-button {
+  border-color: var(--safari-gold);
+  color: var(--safari-gold);
+}
+
+.map-open-button:hover {
+  background: var(--safari-gold);
+  color: var(--safari-deep);
+}
+
+/* PASAPORTE */
+
+.passport-modal {
+  background: rgba(16,41,31,.88);
+}
+
+.passport-panel {
+  background: var(--safari-cream);
+  color: var(--safari-forest);
+  border: 1px solid var(--safari-gold);
+}
+
+.passport-cover {
+  background: var(--safari-forest);
+  color: var(--safari-cream);
+  border: 1px solid var(--safari-gold);
+}
+
+.passport-cover::before {
+  border-color: rgba(214,181,121,.4);
+}
+
+.passport-emblem {
+  border-color: var(--safari-gold);
+  color: var(--safari-gold);
+}
+
+.passport-kicker,
+.passport-number {
+  color: var(--safari-gold);
+}
+
+.passport-cover h2 {
+  color: var(--safari-cream);
+  font-family: Georgia, serif;
+  font-weight: 500;
+}
+
+.passport-name {
+  color: var(--safari-sand);
+}
+
+.passport-inside {
+  background: var(--safari-cream);
+}
+
+.passport-inside h3 {
+  color: var(--safari-forest);
+  font-family: Georgia, serif;
+  font-weight: 500;
+}
+
+.passport-inside > p,
+.passport-progress {
+  color: var(--safari-brown);
+}
+
+.passport-stamp {
+  background: var(--safari-sand);
+  border: 1px dashed var(--safari-brown);
+  color: var(--safari-brown);
+}
+
+.passport-stamp span {
+  color: var(--safari-green);
+}
+
+.passport-stamp.is-stamped {
+  background: var(--safari-forest);
+  border: 2px solid var(--safari-gold);
+  color: var(--safari-gold);
+}
+
+.passport-stamp.is-stamped span {
+  color: var(--safari-gold);
+}
+
+.passport-complete {
+  color: var(--safari-green);
+}
+
+.passport-close {
+  background: var(--safari-deep);
+  border-color: var(--safari-gold);
+  color: var(--safari-gold);
+}
+
+/* VISOR DE FOTOGRAFÍAS */
+
+.gallery-viewer {
+  background: rgba(16,41,31,.95);
+}
+
+.gallery-viewer img {
+  border: 3px solid var(--safari-gold);
+  background: var(--safari-cream);
+}
+
+.gallery-viewer-close {
+  background: var(--safari-forest);
+  border-color: var(--safari-gold);
+  color: var(--safari-gold);
+}
+
+/* BOTÓN DEL PASAPORTE */
+
+.safari-feature-button {
+  background: var(--safari-forest);
+  color: var(--safari-cream);
+  border: 1px solid var(--safari-gold);
+}
+
+.safari-feature-button:hover {
+  background: var(--safari-deep);
+  color: var(--safari-gold);
+}
+
+.safari-feature-button span {
+  color: var(--safari-gold);
+}
+
+/* =========================================
+   BARRA FLOTANTE SAFARI – BOTONES INFERIORES
+========================================= */
+
+.safari-floating-menu {
+  position: fixed;
+  left: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 9999;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+
+  width: max-content;
+  max-width: calc(100% - 24px);
+  padding: 10px 14px;
+
+  background: rgba(16, 41, 31, 0.94);
+  border: 1px solid rgba(214, 181, 121, 0.75);
+  border-radius: 28px;
+  box-shadow: 0 10px 30px rgba(16, 41, 31, 0.28);
+  backdrop-filter: blur(12px);
+}
+
+.safari-floating-menu button,
+.safari-floating-menu a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+
+  min-width: 76px;
+  min-height: 62px;
+  padding: 8px 10px;
+
+  color: #fff8e9;
+  background: #294e39;
+  border: 1px solid rgba(214, 181, 121, 0.45);
+  border-radius: 19px;
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  cursor: pointer;
+
+  animation: safariFloat 3s ease-in-out infinite;
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.safari-floating-menu button:nth-child(2),
+.safari-floating-menu a:nth-child(2) {
+  animation-delay: .35s;
+}
+
+.safari-floating-menu button:nth-child(3),
+.safari-floating-menu a:nth-child(3) {
+  animation-delay: .7s;
+}
+
+.safari-floating-menu button:hover,
+.safari-floating-menu a:hover {
+  background: #54734d;
+  box-shadow: 0 0 16px rgba(214, 181, 121, 0.35);
+}
+
+.safari-floating-menu .menu-icon {
+  font-size: 23px;
+  line-height: 1;
+}
+
+@keyframes safariFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(-2deg);
+  }
+}
+
+@media (max-width: 480px) {
+  .safari-floating-menu {
+    gap: 7px;
+    padding: 8px;
+    width: calc(100% - 20px);
+  }
+
+  .safari-floating-menu button,
+  .safari-floating-menu a {
+    flex: 1;
+    min-width: 0;
+    min-height: 58px;
+    padding: 7px 4px;
+    font-size: 9px;
+  }
+
+  .safari-floating-menu .menu-icon {
+    font-size: 21px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .safari-floating-menu button,
+  .safari-floating-menu a {
+    animation: none;
+  }
+}
+/* =========================================
+   MENÚ FLOTANTE SAFARI
+========================================= */
+
+.safari-floating-menu {
+  position: fixed;
+  left: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  width: max-content;
+  max-width: calc(100% - 24px);
+  padding: 9px 12px;
+
+  background: rgba(16, 41, 31, .96);
+  border: 2px solid #d6b579;
+  border-radius: 25px;
+
+  box-shadow:
+    0 8px 25px rgba(16, 41, 31, .30),
+    inset 0 0 12px rgba(255, 248, 233, .08);
+
+  backdrop-filter: blur(10px);
+}
+
+.safari-floating-menu button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  min-width: 82px;
+  min-height: 65px;
+  padding: 8px;
+
+  border: 1px solid rgba(214, 181, 121, .55);
+  border-radius: 18px;
+
+  background: linear-gradient(145deg, #426443, #294e39);
+  color: #fff8e9;
+
+  font-family: 'Baloo 2', sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .5px;
+
+  cursor: pointer;
+  animation: safariButtonFloat 3s ease-in-out infinite;
+  transition: background .25s, box-shadow .25s;
+}
+
+.safari-floating-menu button:nth-child(2) {
+  animation-delay: .4s;
+}
+
+.safari-floating-menu button:nth-child(3) {
+  animation-delay: .8s;
+}
+
+.safari-floating-menu button:hover {
+  background: linear-gradient(145deg, #647b50, #426443);
+  box-shadow: 0 0 15px rgba(214, 181, 121, .35);
+}
+
+.safari-floating-menu .menu-icon {
+  font-size: 23px;
+  line-height: 1;
+}
+
+@keyframes safariButtonFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@media (max-width: 480px) {
+  .safari-floating-menu {
+    width: calc(100% - 20px);
+    gap: 6px;
+    padding: 8px;
+  }
+
+  .safari-floating-menu button {
+    flex: 1;
+    min-width: 0;
+    min-height: 59px;
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .safari-floating-menu button {
+    animation: none;
+  }
+}
+
+/* =========================================
+   CORRECCIÓN: OCULTAR VENTANAS AL INICIO
+========================================= */
+
+.safari-gallery-modal,
+.expedition-map-modal {
+  display: none !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 20000 !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow-y: auto !important;
+}
+
+.safari-gallery-modal.is-open,
+.expedition-map-modal.is-open {
+  display: flex !important;
+}
+
+.safari-gallery-modal:not(.is-open),
+.expedition-map-modal:not(.is-open) {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.safari-gallery-modal.is-open,
+.expedition-map-modal.is-open {
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+/* =========================================
+   TRANSICIÓN DE EXPEDICIÓN SAFARI
+   ELIMINAR TONOS AZULES
+========================================= */
+
+.expedition-transition {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 30000 !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(84, 115, 77, 0.96) 0%,
+      rgba(24, 59, 45, 0.98) 48%,
+      #10291f 100%
+    ) !important;
+
+  color: #fff8e9 !important;
+  text-align: center !important;
+}
+
+.expedition-transition p {
+  color: #fff8e9 !important;
+  font-family: inherit !important;
+  letter-spacing: 3px !important;
+  font-weight: 700 !important;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+.transition-compass {
+  width: 100px !important;
+  height: 100px !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  border: 2px solid #d6b579 !important;
+  border-radius: 50% !important;
+
+  background: rgba(16, 41, 31, 0.65) !important;
+  box-shadow: 0 0 35px rgba(214, 181, 121, 0.2) !important;
+
+  color: #e8d8a9 !important;
+}
+
+.transition-compass span {
+  color: #d6b579 !important;
+  font-size: 48px !important;
+}
+/* ELEMENTOS ELIMINADOS DE LA ESCENA SAFARI */
+
+#jeepWrap,
+.safari-route,
+.route-grass {
+  display: none !important;
+}
+
+
+
+/* =====================================
+   ÁLBUM FOTOGRÁFICO DE LA CUMPLEAÑERA
+===================================== */
+
+.safari-gallery-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(10, 29, 20, 0.92);
+  overflow-y: auto;
+}
+
+.safari-gallery-modal.active {
+  display: flex;
+}
+
+.safari-gallery-panel {
+  position: relative;
+  width: min(900px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 35px;
+  border: 1px solid #d6b579;
+  border-radius: 20px;
+  background: #fff8e9;
+  color: #183b2d;
+  text-align: center;
+}
+
+.gallery-close {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  border: 0;
+  background: transparent;
+  color: #183b2d;
+  font-size: 34px;
+  cursor: pointer;
+}
+
+.gallery-eyebrow {
+  color: #9b7950;
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+.gallery-heading h2 {
+  margin: 10px 0;
+  color: #183b2d;
+  font-family: Georgia, serif;
+  font-size: clamp(26px, 5vw, 40px);
+}
+
+.gallery-heading p {
+  color: #72533b;
+  font-size: 14px;
+}
+
+.gallery-featured {
+  margin: 25px auto;
+  max-width: 520px;
+}
+
+.gallery-featured-photo {
+  display: block;
+  width: 100%;
+  padding: 7px;
+  border: 1px solid #d6b579;
+  border-radius: 14px;
+  background: white;
+  cursor: pointer;
+}
+
+.gallery-featured-photo img {
+  display: block;
+  width: 100%;
+  max-height: 370px;
+  object-fit: cover;
+  border-radius: 9px;
+}
+
+.gallery-section-title {
+  margin: 28px 0 18px;
+  color: #72533b;
+  font-family: Georgia, serif;
+  letter-spacing: 2px;
+  font-size: 15px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.gallery-photo {
+  padding: 5px;
+  border: 1px solid #d6b579;
+  border-radius: 12px;
+  background: #fffdf4;
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+
+.gallery-photo:hover {
+  transform: translateY(-4px);
+}
+
+.gallery-photo img {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.gallery-footer {
+  margin-top: 28px;
+  color: #72533b;
+  font-family: Georgia, serif;
+  font-style: italic;
+}
+
+@media (max-width: 600px) {
+  .safari-gallery-panel {
+    padding: 35px 16px 22px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .gallery-photo img {
+    height: 130px;
+  }
+}
+
+/* CARTITA EMOTIVA SAFARI */
+
+.safari-letter {
+  position: relative;
+  width: min(90%, 650px);
+  margin: 45px auto;
+  padding: 38px 32px;
+  overflow: hidden;
+  text-align: center;
+  color: var(--forest);
+  background: #fff8e9;
+  border: 1px solid var(--gold);
+  border-radius: 5px;
+  box-shadow: 0 12px 30px rgba(16, 41, 31, 0.15);
+}
+
+.safari-letter::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(214, 181, 121, 0.65);
+  pointer-events: none;
+}
+
+.letter-decoration {
+  position: relative;
+  color: var(--gold);
+  font-size: 23px;
+  margin-bottom: 15px;
+}
+
+.letter-eyebrow {
+  position: relative;
+  color: var(--brown);
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+.safari-letter h2 {
+  position: relative;
+  margin: 12px 0;
+  color: var(--forest);
+  font-family: Georgia, serif;
+  font-size: clamp(25px, 5vw, 35px);
+}
+
+.letter-divider {
+  color: var(--gold);
+  font-size: 30px;
+  margin: 12px 0 20px;
+}
+
+.letter-content {
+  position: relative;
+  max-width: 490px;
+  margin: auto;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.letter-content p {
+  margin: 13px 0;
+}
+
+.letter-highlight {
+  color: var(--brown);
+  font-weight: bold;
+  font-style: italic;
+  font-size: 17px;
+}
+
+.letter-signature {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 25px;
+  color: var(--brown);
+  font-family: Georgia, serif;
+  font-style: italic;
+}
+
+.letter-signature strong {
+  color: var(--forest);
+  font-size: 29px;
+}
+
+.letter-signature span {
+  color: var(--gold);
+  font-size: 23px;
+}
+
+.letter-bottom {
+  margin: 22px 0 0;
+}
+
+@media (max-width: 600px) {
+  .safari-letter {
+    padding: 32px 22px;
+  }
+
+  .letter-content {
+    font-size: 14px;
+  }
+}
+
+
+/* INFORMACIÓN DEL EVENTO - ESTILO SAFARI */
+
+.safari-event-info {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+  margin: 30px auto;
+}
+
+.event-info-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 165px;
+  padding: 20px 12px;
+  text-align: center;
+  background: #183b2d;
+  border: 2px solid #d6b579;
+  border-radius: 12px;
+  box-shadow: 0 7px 15px rgba(16, 41, 31, 0.2);
+}
+
+.event-info-icon {
+  font-size: 30px;
+  line-height: 1;
+}
+
+.event-info-label {
+  color: #e8d8a9;
+  font-family: Georgia, serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.event-info-item strong {
+  color: #fff8e9;
+  font-family: Georgia, serif;
+  font-size: clamp(14px, 1.5vw, 18px);
+  font-weight: 800;
+  line-height: 1.5;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .safari-event-info {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .event-info-item {
+    min-height: 125px;
+  }
+
+  .event-info-item strong {
+    font-size: 17px;
+  }
+}
+
