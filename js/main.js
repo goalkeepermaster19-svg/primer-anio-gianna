@@ -913,14 +913,14 @@ function setupPassportButton() {
   // =========================================================
 
 
+
 function setupGallery() {
   const photos = [
     "assets/fotos/foto-1.jpg",
     "assets/fotos/foto-2.jpg",
     "assets/fotos/foto-3.jpg",
     "assets/fotos/foto-4.jpg",
-    "assets/fotos/foto-5.jpg",
-    "assets/fotos/foto-6.jpg"
+    "assets/fotos/foto-5.jpg"
   ];
 
   const modal = document.createElement("div");
@@ -961,6 +961,7 @@ function setupGallery() {
     img.loading = "lazy";
 
     button.appendChild(img);
+
     button.addEventListener("click", () => openGalleryImage(src));
 
     if (index === 0) {
@@ -975,65 +976,83 @@ function setupGallery() {
       first.appendChild(mainImg);
       first.addEventListener("click", () => openGalleryImage(src));
       featured.appendChild(first);
-    }
-
-    if (index > 0) {
+    } else {
       grid.appendChild(button);
     }
 
-    img.addEventListener("error", () => {
-      button.remove();
-    });
+    img.addEventListener("error", () => button.remove());
   });
 
+  // CERRAR GALERÍA CON LA X
   const closeBtn = modal.querySelector(".gallery-close");
 
-  closeBtn.addEventListener("click", () => {
-    modal.classList.remove("active");
+  closeBtn.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    modal.classList.remove("is-open");
   });
 
+  // CERRAR AL PULSAR FUERA DEL PANEL
   modal.addEventListener("click", (event) => {
     if (event.target === modal) {
-      modal.classList.remove("active");
+      modal.classList.remove("is-open");
     }
   });
 
+  // ABRIR GALERÍA DESDE EL MENÚ FLOTANTE
   const floatingGalleryBtn = $("floatingGalleryBtn");
 
   if (floatingGalleryBtn) {
     floatingGalleryBtn.addEventListener("click", () => {
-      modal.classList.add("active");
+      modal.classList.add("is-open");
     });
   }
 }
 
 
-  function openGalleryImage(url) {
-    let viewer = document.querySelector(".gallery-viewer");
 
-    if (!viewer) {
-      viewer = document.createElement("div");
-      viewer.className = "gallery-viewer";
-      viewer.innerHTML = `
-        <button type="button" class="gallery-viewer-close" aria-label="Cerrar">×</button>
-        <img alt="Fotografía ampliada">
-      `;
 
-      document.body.appendChild(viewer);
+function openGalleryImage(url) {
+  let viewer = document.querySelector(".gallery-viewer");
 
-      viewer.addEventListener("click", (event) => {
-        if (
-          event.target === viewer ||
-          event.target.classList.contains("gallery-viewer-close")
-        ) {
-          viewer.classList.remove("is-open");
-        }
-      });
-    }
+  if (!viewer) {
+    viewer = document.createElement("div");
+    viewer.className = "gallery-viewer";
 
-    viewer.querySelector("img").src = url;
-    viewer.classList.add("is-open");
+    viewer.innerHTML = `
+      <button type="button" class="gallery-viewer-close" aria-label="Cerrar">×</button>
+      <img alt="Fotografía ampliada">
+    `;
+
+    document.body.appendChild(viewer);
+
+    const closeButton = viewer.querySelector(".gallery-viewer-close");
+
+    closeButton.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      viewer.classList.remove("is-open");
+    });
+
+    viewer.addEventListener("click", (event) => {
+      if (event.target === viewer) {
+        viewer.classList.remove("is-open");
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        viewer.classList.remove("is-open");
+      }
+    });
   }
+
+  const image = viewer.querySelector("img");
+
+  image.src = url;
+  viewer.classList.add("is-open");
+}
+
 
   // =========================================================
   // 17. MAPA DE EXPEDICIÓN
