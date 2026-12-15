@@ -2899,7 +2899,7 @@ button {
 .gallery-viewer {
   position: fixed;
   inset: 0;
-  z-index: 10030;
+  z-index: 10050;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -3958,7 +3958,7 @@ button {
   display: none !important;
   position: fixed !important;
   inset: 0 !important;
-  z-index: 20000 !important;
+  z-index: 10020 !important;
   align-items: center !important;
   justify-content: center !important;
   overflow-y: auto !important;
