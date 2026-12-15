@@ -4363,3 +4363,42 @@ button {
   }
 }
 
+/* CRÉDITOS ÀUREA INVITACIONES */
+.aurea-credit {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 22px 15px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  text-align: center;
+  background: #10291f;
+  border-top: 1px solid rgba(214, 181, 121, 0.45);
+  font-family: 'Baloo 2', sans-serif;
+}
+
+.aurea-credit span {
+  color: #fff8e9;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.aurea-credit strong {
+  color: #d6b579;
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.aurea-credit a {
+  color: #fff8e9;
+  font-size: 13px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.aurea-credit a:hover {
+  color: #d6b579;
+}
