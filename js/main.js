@@ -7,13 +7,13 @@ document.addEventListener("DOMContentLoaded", () => {
   // =========================================================
 
   const CONFIG = {
-    nombre: "GIANNA MONTALVO PAZ AVELLANEDA",
+    nombre: "MI PRIMER AÑITO!",
     fechaISO: "2026-12-26",
     horaInicio: "15:00",
-    horaFin: "18:00",
-    lugar: "NOMBRE DEL SALÓN",
-    direccion: "DIRECCIÓN COMPLETA, CIUDAD, BOLIVIA",
-    whatsapp: "",
+    lugar: "SALÓN NAYRIC",
+    direccion: "-21.5272451, -64.7177981",
+    whatsapp: "59177807470",
+     mapsUrl: "https://www.google.com/maps/dir//-21.5272451,-64.7177981/@-21.5273836,-64.7179858,185m/data=!3m1!1e3!4m2!4m1!3e1?hl=es-BO&entry=ttu&g_ep=EgoyMDI2MTIxMy4wIKXMDSoASAFQAw%3D%3D",
     recomendaciones: [
       "Ropa cómoda para jugar.",
       "Tu gorra de explorador.",
@@ -1130,7 +1130,7 @@ floatingGalleryBtn?.addEventListener("click", () => {
 });
 
 floatingMapBtn?.addEventListener("click", () => {
-  document.querySelector(".expedition-map-modal")?.classList.add("is-open");
+  window.open(CONFIG.mapsUrl, "_blank", "noopener,noreferrer");
 });
 
 floatingPassportBtn?.addEventListener("click", () => {
