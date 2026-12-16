@@ -179,18 +179,11 @@ button {
 
   padding: 15px 14px 90px;
 
-  background-image:
-    linear-gradient(
-      to bottom,
-      rgba(255, 248, 237, 0.03),
-      rgba(75, 58, 39, 0.10)
-    ),
-    url("../assets/fondo-bosque.png");
-
-background-size: 100% auto;
-background-position: center center;
-background-repeat: no-repeat;
-background-color: #f5c5d4;
+  background:
+    #f5c5d4
+    url("../assets/fondo-bosque.png")
+    center center / 100% auto
+    no-repeat !important;
 }
 
 .story .sky {
