@@ -4503,3 +4503,151 @@ button {
   color: #183b2d;
   transform: translateY(-2px);
 }
+
+
+/* =========================================
+   NUEVA PALETA ROSA - INVITACIÓN GIANNA
+========================================= */
+
+/* BOTÓN COMENZAR LA AVENTURA */
+#startBtn.primary-btn {
+  background: linear-gradient(135deg, #D98AA8, #C96F91) !important;
+  border-color: #B95F82 !important;
+  color: #fffafc !important;
+  box-shadow: 0 5px 15px rgba(201, 111, 145, 0.30);
+}
+
+#startBtn.primary-btn:hover {
+  background: linear-gradient(135deg, #E5A4BB, #D98AA8) !important;
+}
+
+/* PANTALLA PREPARANDO LA EXPEDICIÓN */
+.expedition-transition {
+  background: linear-gradient(145deg, #FCE8EF, #F5D2DF) !important;
+  color: #783D55 !important;
+}
+
+.expedition-transition p {
+  color: #783D55 !important;
+}
+
+.transition-compass {
+  background: #D98AA8 !important;
+  color: #fffafc !important;
+  border-color: #C96F91 !important;
+}
+
+/* ENCABEZADO EXPEDICIÓN SAFARI */
+.expedition-topline {
+  color: #C96F91 !important;
+  border-color: #D98AA8 !important;
+}
+
+/* BOTÓN VER UBICACIÓN */
+.location-button {
+  background: #D98AA8 !important;
+  border-color: #C96F91 !important;
+  color: #fffafc !important;
+}
+
+.location-button:hover {
+  background: #C96F91 !important;
+  color: #fffafc !important;
+}
+
+/* CONFIRMAR ASISTENCIA POR WHATSAPP */
+.rsvp {
+  background: linear-gradient(135deg, #D98AA8, #C96F91) !important;
+  border-color: #C96F91 !important;
+  color: #fffafc !important;
+}
+
+/* AGREGAR AL CALENDARIO - ROSA TENUE */
+.calendar-btn {
+  background: #FCE8EF !important;
+  border: 1px solid #E7B3C5 !important;
+  color: #783D55 !important;
+}
+
+.calendar-btn:hover {
+  background: #F5D2DF !important;
+}
+
+/* MENÚ FLOTANTE: FOTOGRAFÍAS, MAPA Y PASAPORTE */
+.safari-floating-menu button {
+  background: linear-gradient(135deg, #D98AA8, #C96F91) !important;
+  border-color: #E7B3C5 !important;
+  color: #fffafc !important;
+}
+
+.safari-floating-menu button:hover {
+  background: #E5A4BB !important;
+}
+
+/* CONTROL FLOTANTE DE MÚSICA */
+.music-control {
+  background: rgba(201, 111, 145, 0.96) !important;
+  border-color: #E7B3C5 !important;
+}
+
+.music-control #musicBtn {
+  background: linear-gradient(145deg, #E5A4BB, #C96F91) !important;
+  border-color: #FCE8EF !important;
+  color: #fffafc !important;
+}
+
+.music-control label {
+  color: #fffafc !important;
+}
+
+/* =========================================
+   AJUSTES ROSADOS - ELEMENTOS PENDIENTES
+========================================= */
+
+/* ENCABEZADO: EXPEDICIÓN SAFARI */
+.expedition-topline {
+  background: #d97998 !important;
+  border-color: #f3bfd0 !important;
+  color: #fff8f8 !important;
+}
+
+.expedition-topline span {
+  color: #fff8f8 !important;
+}
+
+/* PANTALLA: PREPARANDO LA EXPEDICIÓN */
+.expedition-transition {
+  background: #f5c5d4 !important;
+  color: #87445e !important;
+}
+
+.expedition-transition p {
+  color: #87445e !important;
+}
+
+.transition-compass {
+  background: #d97998 !important;
+  border-color: #fff0f4 !important;
+  color: #ffffff !important;
+}
+
+/* FONDOS DE LOS BOTONES FLOTANTES */
+.safari-floating-menu button {
+  background: linear-gradient(
+    145deg,
+    #e99bb3,
+    #d97998
+  ) !important;
+  border-color: #f8d5df !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(160, 75, 105, 0.25) !important;
+}
+
+.safari-floating-menu button span {
+  color: #ffffff !important;
+}
+
+/* CONTENEDOR DEL MENÚ */
+.safari-menu-stack {
+  background: transparent !important;
+}
